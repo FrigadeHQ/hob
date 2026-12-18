@@ -69,6 +69,17 @@ describe('SetupController', () => {
     expect(c.state.phase).toBe('ready')
   })
 
+  it('switches to a downloaded model without reporting another download', async () => {
+    const { c, states } = setup()
+    await c.start(); await c.confirm()
+    const spare = c.listModels().find((r) => r.downloaded && !r.active)!
+    states.length = 0
+
+    await c.useModel(spare.id)
+    expect(states.map((state) => state.phase)).toEqual(['ready'])
+    expect(c.state).toMatchObject({ phase: 'ready', model: { id: spare.id } })
+  })
+
   it('deletes a downloaded model that is not in use, never the active one', async () => {
     const { c } = setup()
     await c.start(); await c.confirm()
