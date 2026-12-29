@@ -15,7 +15,7 @@ it('keeps old direct downloads identical to the new installers without changing 
   try {
     expect(config).toContain('afterAllArtifactBuild: build/legacy-downloads.cjs')
     expect(config).toContain('appId: com.frigade.hob')
-    expect(config).toContain('owner: FrigadeHQ\n  repo: hob')
+    expect(config).toMatch(/^  owner: FrigadeHQ\r?\n  repo: hob$/m)
     for (const suffix of installers) {
       const platform = suffix.split('-')[0]
       expect(config).toContain('artifactName: Wainscot-' + platform + '-${arch}.${ext}')
