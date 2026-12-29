@@ -76,14 +76,44 @@ guard let result = canvas.makeImage(),
 else { throw PreviewError.drawingFailed }
 CGImageDestinationAddImage(destination, result, nil)
 guard CGImageDestinationFinalize(destination), png.length < 1_000_000 else { throw PreviewError.invalidPNG }
-// Keep the upload separate from the repository, even when run from its root.
+// The default export goes straight to Downloads. The offline page carries the
+// same image through text-only reviews without requiring Swift to save it.
+var arguments = CommandLine.arguments.dropFirst()
+let downloadPage = arguments.first == "--html"
+if downloadPage { arguments.removeFirst() }
 let directory: URL
-if let path = CommandLine.arguments.dropFirst().first {
+if let path = arguments.first {
     directory = URL(fileURLWithPath: path, isDirectory: true)
 } else {
     directory = try FileManager.default.url(for: .downloadsDirectory, in: .userDomainMask,
                                             appropriateFor: nil, create: true)
 }
-let output = directory.appendingPathComponent("wainscot-github.png")
-try png.write(to: output, options: [])
+let output = directory.appendingPathComponent(downloadPage ? "wainscot-github.html" : "wainscot-github.png")
+if downloadPage {
+    let html = """
+    <!doctype html>
+    <html lang="en">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wainscot · GitHub social preview</title>
+    <style>
+      body { max-width: 800px; margin: 6vh auto; padding: 0 20px; font: 16px/1.5 system-ui; color: #171717 }
+      h1 { font-size: 1.5rem }
+      img:not([src]) { display: none }
+      img { display: block; width: 100%; height: auto; border: 1px solid #ddd; border-radius: 12px }
+      a { display: inline-block; background: #6740cf; color: white; font-weight: 600; padding: 10px 18px; border-radius: 8px }
+    </style>
+    <h1>Wainscot GitHub social preview</h1>
+    <img alt="Wainscot logo and a chat showing a quarterly sales chart" width="1280" height="640">
+    <p><a download="wainscot-github.png"
+          href="data:image/png;base64,\(png.base64EncodedString(options: [.lineLength76Characters, .endLineWithLineFeed]))">Download PNG</a> &nbsp; 1280 × 640</p>
+    <p>In your GitHub repository, go to <strong>Settings → Social preview → Edit</strong> and upload the PNG.</p>
+    <script>document.querySelector('img').src = document.querySelector('a').href</script>
+    </html>
+
+    """
+    try html.write(to: output, atomically: false, encoding: .utf8)
+} else {
+    try png.write(to: output, options: [])
+}
 print(output.path)

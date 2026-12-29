@@ -19,7 +19,9 @@ The demo embeds its CSS, fonts, scripts, and mascot so the sandbox also works on
 
 Download links target GitHub's latest release. The Wainscot links require a release with the new installer filenames.
 
-For GitHub's social preview, run `swift site/github-preview.swift` from the repository root on macOS.
-Upload `~/Downloads/wainscot-github.png` under **Settings → Social preview → Edit**.
-To save elsewhere, pass an existing folder as the first argument. The script prints the full upload path.
+For GitHub's social preview, open [wainscot-github.html](../docs/assets/wainscot-github.html) on GitHub and click **Download raw file**.
+Open the saved HTML file in a browser, click **Download PNG**, then upload `wainscot-github.png` under **Settings → Social preview → Edit**.
+
+On macOS, run `swift site/github-preview.swift` from the repository root to save the PNG directly to Downloads.
+After changing the artwork, refresh the standalone page with `swift site/github-preview.swift --html docs/assets`.
 Run `node --test site/checks/github-preview.mjs` to check the export after changing the artwork.
