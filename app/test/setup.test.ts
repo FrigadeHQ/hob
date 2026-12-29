@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
@@ -7,6 +7,7 @@ import bundled from '../../catalog/catalog.json'
 import { computerName, SetupController, type SetupDeps } from '../src/main/setup'
 import { FakeEngine, fakeDownloadDeps } from '../src/main/fake'
 import { fileNameFor } from '../src/main/downloader'
+import { makePaths } from '../src/main/paths'
 import { saveSettings } from '../src/main/settings'
 import type { SetupState } from '../src/shared/types'
 
@@ -352,6 +353,35 @@ describe('SetupController review fixes', () => {
 })
 
 describe('SetupController disk re-check', () => {
+  it('reuses a Hob model when switching drives and returning to the original drive', async () => {
+    const { root, deps, engine } = setup()
+    const drive = join(root, 'drive')
+    const legacy = join(drive, 'Hob')
+    const other = join(root, 'other')
+    try {
+      const activeModelId = 'gpt-oss-20b'
+      saveSettings(deps.settingsPath, { downloadsDir: legacy, activeModelId })
+      const paths = makePaths(root)
+      const c = new SetupController({
+        ...deps, get modelsDir() { return paths.models },
+        downloads: { dir: () => paths.downloads, move: paths.setDownloads },
+      })
+      // The original drive is unavailable at startup and comes back after picking another.
+      await c.start()
+      await c.pickDownloads(other)
+      expect(paths.downloads).toBe(join(other, 'Wainscot'))
+      const url = catalog.models.find((m) => m.id === activeModelId)!.builds[0].url
+      const model = join(legacy, 'models', fileNameFor(url))
+      writeFileSync(model, 'original')
+      writeFileSync(model + '.ok', 'FAKE')
+      await c.pickDownloads(drive)
+      expect(engine.loaded).toBe(model)
+      expect(readFileSync(model, 'utf8')).toBe('original')
+      expect(makePaths(root).downloads).toBe(legacy)
+      expect(existsSync(join(drive, 'Wainscot'))).toBe(false)
+    } finally { rmSync(root, { recursive: true, force: true }) }
+  })
+
   it('downloads can go to another drive before the first download, and the space there is what counts', async () => {
     const data = mkdtempSync(join(tmpdir(), 'hob-data-'))
     const drive = mkdtempSync(join(tmpdir(), 'hob-drive-'))

@@ -162,7 +162,7 @@ export class SetupController {
     return this.exclusive(() => this.install(target))
   }
 
-  /** The choose screen → Change: downloads go to a Wainscot folder in `dir`; free space (and models already there) are checked again */
+  /** The choose screen → Change: check free space and existing models on the selected drive again. */
   pickDownloads(dir: string) {
     if (this._state.phase !== 'choose' || !this.deps.downloads) return Promise.resolve()
     this.deps.downloads.move(dir)
