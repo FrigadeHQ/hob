@@ -23,6 +23,8 @@ codesign --force --sign "Developer ID Application: $ID" --timestamp "$DMG"
 xcrun notarytool submit "$DMG" --keychain-profile "$PROFILE" --wait
 xcrun stapler staple "$DMG"
 xcrun stapler staple dist/mac-arm64/Wainscot.app
+xcrun stapler validate "$DMG"
 spctl -a -t open --context context:primary-signature -vv "$DMG"
 node build/legacy-downloads.cjs "$DMG"
+cmp "$DMG" dist/Hob-mac-arm64.dmg
 echo "Ready to share: $(pwd)/$DMG"

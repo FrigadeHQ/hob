@@ -18,3 +18,8 @@ The hero is a scripted UI reconstruction, not a video or a live model. Its edita
 The demo embeds its CSS, fonts, scripts, and mascot so the sandbox also works on authenticated previews. It respects reduced motion and stops its clock when hidden. The chart values reproduce the recording's bar heights; they are illustrative, not a bundled customer spreadsheet. Timing is condensed for the website.
 
 Download links target GitHub's latest release. The Wainscot links require a release with the new installer filenames.
+
+For GitHub's social preview, run `swift site/github-preview.swift` from the repository root on macOS.
+Upload `~/Downloads/wainscot-github.png` under **Settings → Social preview → Edit**.
+To save elsewhere, pass an existing folder as the first argument. The script prints the full upload path.
+Run `node --test site/checks/github-preview.mjs` to check the export after changing the artwork.

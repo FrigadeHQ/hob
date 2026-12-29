@@ -6,11 +6,25 @@
 - Assign someone to test a signed upgrade from Hob 0.2.6 before the December 31 release.
 - Confirm the Mac runner can run Electron. The packaging hook renders `app/build/dmg-background.svg` at both resolutions. Check that the DMG uses the generated `wainscot-background` images and that “Drag Wainscot into Applications” fits. The older `background.png` and `background@2x.png` still say Hob.
 
-## Check the release workflow
+## Manual build before renaming the repository
 
-- In `.github/workflows/release.yml`, check bundle paths, signing, notarization, stapling and upload filters. Target `Wainscot.app` and the exact Wainscot installer names below. A wildcard like `dist/*.dmg` can now match two files.
-- The `afterAllArtifactBuild` hook returns three additional downloads across the platform builds. If the workflow signs or staples files after packaging, run `node app/build/legacy-downloads.cjs app/dist/Wainscot-mac-arm64.dmg` after the last change, substituting the final installer path on each platform. The local Mac script already does this and never publishes.
-- For a separate upload step, include both names in the same release and compare each pair byte for byte before publishing. For direct electron-builder publishing, verify the extra files reach the staged release. Keep only one set of update manifests, ZIP and blockmaps.
+1. In `.github/workflows/release.yml`, check that manual runs use `--publish never` for electron-builder, skip all tag and release steps, and save the outputs as Actions artifacts. Select the rename branch in **Run workflow** only after checking these guards. Leave `app/scripts/release.sh` alone. It pushes a public tag.
+2. Check any explicit app bundle paths for `app/dist/mac-arm64/Wainscot.app`. Keep the existing notarization and stapling target `Hob-mac-arm64.dmg`. The packaging hook creates it alongside the Wainscot DMG. A wildcard would match both.
+3. Add this step on the Mac runner immediately **after** stapling and **before** uploading. Use the same signing condition as the stapling step. The step runs from the repository root.
+
+```yaml
+- name: Verify and copy the stapled Mac installer
+  working-directory: ${{ github.workspace }}
+  shell: bash
+  run: |
+    xcrun stapler validate app/dist/Hob-mac-arm64.dmg
+    node app/build/legacy-downloads.cjs app/dist/Hob-mac-arm64.dmg
+    cmp app/dist/Hob-mac-arm64.dmg app/dist/Wainscot-mac-arm64.dmg
+```
+
+The file passed to the helper overwrites the other copy. The local Mac script passes Wainscot because it staples that file. An unsigned run can check packaging and filenames only.
+
+4. Include both names below in the artifact upload for each platform. If Windows or Linux signing happens after packaging, run the helper with the final Wainscot installer path first. Compare both copies after downloading the artifacts. Keep one set of update manifests, ZIP and blockmaps. Check the Mac ZIP and its checksum separately. If `latest-mac.yml` also lists the DMG, check its size and SHA-512 after stapling and regenerate any stale metadata before release.
 
 | Installer | Existing download |
 | --- | --- |
@@ -18,11 +32,17 @@
 | `Wainscot-windows-x64.exe` | `Hob-windows-x64.exe` |
 | `Wainscot-linux-x86_64.AppImage` | `Hob-linux-x86_64.AppImage` |
 
+## Check URLs before and after the GitHub rename
+
+- Before renaming, record the current release at `https://github.com/FrigadeHQ/hob/releases/latest`. Check the existing Hob files and `latest-mac.yml`, `latest.yml` and `latest-linux.yml` under `https://github.com/FrigadeHQ/hob/releases/latest/download/`. Follow the manifests to their versioned assets. The manual build leaves those public links unchanged. Verify new filenames against the Actions artifacts until a release includes them.
+- Also check `https://github.com/FrigadeHQ/hob/releases.atom`, `https://raw.githubusercontent.com/FrigadeHQ/hob/main/catalog/catalog.json` and a nested path on `https://hob.chat/`. Record the actual responses so redirects can be compared.
+- After a separate repository rename, repeat the checks through both repository names. Keep the old name vacant so old links can redirect. Confirm an installed Hob client follows the redirects before switching any new clients or public links to the new repository.
+
 ## Before tagging
 
 - Keep `com.frigade.hob`, the package name `hob`, Linux executable `hob` and the GitHub feed `FrigadeHQ/hob`. Old clients also use this repository for the model catalog. Keep the permanent redirect from every path on `hob.chat`.
 - Leave the `Hob` profile, `hob.db`, existing chat and download folders, and browser storage keys in place. The `@hob` packages, `HOB_*` variables, native helpers, `hob-file` scheme, plugin manifests and internal API names are still in use.
-- Build a candidate with a version higher than the last published release. Use a staging feed to test it before pushing a public tag. The release script pushes immediately.
+- Build a candidate with a version higher than the last published release. A build at 0.2.6 cannot exercise an automatic update from Hob 0.2.6. Use a staging feed to test it before pushing a public tag.
 
 ## Test an installed copy on each platform
 
