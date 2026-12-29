@@ -1,14 +1,18 @@
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import type { Catalog } from '@hob/picker'
 import bundled from '../../catalog/catalog.json'
 import { computerName, SetupController, type SetupDeps } from '../src/main/setup'
 import { FakeEngine, fakeDownloadDeps } from '../src/main/fake'
 import { fileNameFor } from '../src/main/downloader'
+import { makePaths } from '../src/main/paths'
 import { saveSettings } from '../src/main/settings'
 import type { SetupState } from '../src/shared/types'
+
+// SetupController and FakeEngine share InsufficientMemoryError from engine.ts, but never start Electron.
+vi.mock('electron', () => ({ utilityProcess: {} }))
 
 const catalog = bundled as Catalog
 const m1max = { os: 'darwin' as const, arch: 'arm64', cpuModel: 'Apple M1 Max', totalRamGB: 32, freeDiskGB: 500, gpu: { kind: 'unified' as const, name: 'Apple M1 Max', vramGB: 24 } }
@@ -33,7 +37,6 @@ describe('SetupController', () => {
   it('keeps the small starter model loaded next to the big one for side jobs, only with memory to spare', async () => {
     const big = setup({ getHardware: async () => ({ ...m1max, totalRamGB: 64, gpu: { kind: 'unified' as const, name: 'Apple M1 Max', vramGB: 48 } }) })
     await big.c.start(); await big.c.confirm()
-    const { vi } = await import('vitest')
     await vi.waitFor(() => expect(big.engine.side).toMatch(/E4B/i))
     // 32 GB: a second model next to the big one slowed the first reply (~1 s → ~5 s on gpt-oss-20b, M1 Max)
     const mid = setup()
@@ -350,13 +353,42 @@ describe('SetupController review fixes', () => {
 })
 
 describe('SetupController disk re-check', () => {
+  it('reuses a Hob model when switching drives and returning to the original drive', async () => {
+    const { root, deps, engine } = setup()
+    const drive = join(root, 'drive')
+    const legacy = join(drive, 'Hob')
+    const other = join(root, 'other')
+    try {
+      const activeModelId = 'gpt-oss-20b'
+      saveSettings(deps.settingsPath, { downloadsDir: legacy, activeModelId })
+      const paths = makePaths(root)
+      const c = new SetupController({
+        ...deps, get modelsDir() { return paths.models },
+        downloads: { dir: () => paths.downloads, move: paths.setDownloads },
+      })
+      // The original drive is unavailable at startup and comes back after picking another.
+      await c.start()
+      await c.pickDownloads(other)
+      expect(paths.downloads).toBe(join(other, 'Wainscot'))
+      const url = catalog.models.find((m) => m.id === activeModelId)!.builds[0].url
+      const model = join(legacy, 'models', fileNameFor(url))
+      writeFileSync(model, 'original')
+      writeFileSync(model + '.ok', 'FAKE')
+      await c.pickDownloads(drive)
+      expect(engine.loaded).toBe(model)
+      expect(readFileSync(model, 'utf8')).toBe('original')
+      expect(makePaths(root).downloads).toBe(legacy)
+      expect(existsSync(join(drive, 'Wainscot'))).toBe(false)
+    } finally { rmSync(root, { recursive: true, force: true }) }
+  })
+
   it('downloads can go to another drive before the first download, and the space there is what counts', async () => {
     const data = mkdtempSync(join(tmpdir(), 'hob-data-'))
     const drive = mkdtempSync(join(tmpdir(), 'hob-drive-'))
     let dir = data
     const { c } = setup({
       get modelsDir() { return join(dir, 'models') },
-      downloads: { dir: () => dir, move: (d) => { dir = join(d, 'Hob'); mkdirSync(join(dir, 'models'), { recursive: true }) } },
+      downloads: { dir: () => dir, move: (d) => { dir = join(d, 'Wainscot'); mkdirSync(join(dir, 'models'), { recursive: true }) } },
       // C: is nearly full, the other drive has room
       getHardware: async () => ({ ...m1max, freeDiskGB: dir === data ? 5 : 500 }),
     })
@@ -364,13 +396,13 @@ describe('SetupController disk re-check', () => {
     expect(c.state).toMatchObject({ phase: 'choose', downloadsDir: data, needsDiskGB: expect.any(Number) })
     expect((c.state as { needsDiskGB: number }).needsDiskGB).toBeGreaterThan(0)
     await c.pickDownloads(drive)
-    expect(c.state).toMatchObject({ phase: 'choose', downloadsDir: join(drive, 'Hob'), needsDiskGB: 0 })
+    expect(c.state).toMatchObject({ phase: 'choose', downloadsDir: join(drive, 'Wainscot'), needsDiskGB: 0 })
     await c.confirm()
     expect(c.state.phase).toBe('ready')
-    expect(readdirSync(join(drive, 'Hob', 'models')).some((f) => f.endsWith('.gguf'))).toBe(true)
+    expect(readdirSync(join(drive, 'Wainscot', 'models')).some((f) => f.endsWith('.gguf'))).toBe(true)
     // only before the first download
     await c.pickDownloads(data)
-    expect(dir).toBe(join(drive, 'Hob'))
+    expect(dir).toBe(join(drive, 'Wainscot'))
   })
   it('retry on the choose screen re-checks disk after the user frees space', async () => {
     let free = 20

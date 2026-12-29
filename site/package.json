@@ -5,7 +5,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node checks/site.mjs",
+    "test": "node checks/site.mjs && node --test checks/github-preview.mjs",
     "demo:build": "node demo/build.cjs",
     "demo:test": "node checks/demo.cjs"
   },

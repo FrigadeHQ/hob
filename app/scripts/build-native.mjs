@@ -1,4 +1,4 @@
-// Builds Hob's native helpers (Mac only): resources/bin/<name> from native/<name>/main.swift
+// Builds Wainscot's native helpers (Mac only): resources/bin/<name> from native/<name>/main.swift
 // (hob-pdf: PDFs with PDFKit and Vision; hob-mac: Calendar with EventKit).
 // Skipped when the binary is newer than its source, or when there's no Swift compiler (non-Mac builds).
 import { execFileSync } from 'node:child_process'

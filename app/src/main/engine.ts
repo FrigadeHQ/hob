@@ -52,7 +52,7 @@ export class UtilityEngine implements Engine {
 
   private ensure(): UtilityProcess {
     if (this.proc) return this.proc
-    const proc = utilityProcess.fork(this.workerPath, [], { serviceName: 'Hob Engine', env: { ...process.env, ...(this.cpuOnly ? { HOB_ENGINE_GPU: 'off' } : {}) } })
+    const proc = utilityProcess.fork(this.workerPath, [], { serviceName: 'Wainscot Engine', env: { ...process.env, ...(this.cpuOnly ? { HOB_ENGINE_GPU: 'off' } : {}) } })
     this.loaded = false
     proc.on('message', (e: EngineEvent) => {
       const p = this.pending.get(e.id)

@@ -102,7 +102,7 @@ function EditMessage({ text, onSend, onCancel }: { text: string; onSend(text: st
         }}
         className="block w-full resize-none bg-transparent text-body outline-none" />
       <div className="mt-2 flex items-center justify-end gap-2">
-        <span className="me-auto text-meta text-muted">{t('Hob answers again from here.')}</span>
+        <span className="me-auto text-meta text-muted">{t('Wainscot answers again from here.')}</span>
         <button data-testid="edit-cancel" onClick={onCancel} className="rounded-control px-2.5 py-1 text-ui text-ink-soft hover:bg-line/70 hover:text-ink">{t('Cancel')}</button>
         <button data-testid="edit-send" disabled={!value.trim()} onClick={() => onSend(value.trim())} className="rounded-control bg-action px-2.5 py-1 text-ui text-on-action disabled:opacity-40">{t('Send')}</button>
       </div>
@@ -295,7 +295,7 @@ export function ChatView({ chatId: initialId, projectId: initialProject, initial
     }
     if ('error' in r) {
       setNotice(r.error === 'too-big'
-        ? { text: t("That's {gb} GB, too big to copy. Make a project for its folder instead, so Hob can use it where it is.", { gb: new Intl.NumberFormat(language(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(r.gb) }), folders: paths }
+        ? { text: t("That's {gb} GB, too big to copy. Make a project for its folder instead, so Wainscot can use it where it is.", { gb: new Intl.NumberFormat(language(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(r.gb) }), folders: paths }
         : { text: `${r.message}.` })
       return
     }
@@ -312,7 +312,7 @@ export function ChatView({ chatId: initialId, projectId: initialProject, initial
     const id = await ensureChat()
     const added: Attachment[] = []
     for (const f of files) if (f.type.startsWith('image/')) added.push(...await hob.files.paste(id, new Uint8Array(await f.arrayBuffer()), f.type))
-    if (!added.length) { setNotice({ text: t('Hob can only take pasted images or files.') }); return }
+    if (!added.length) { setNotice({ text: t('Wainscot can only take pasted images or files.') }); return }
     setNotice(null)
     setPending((p) => [...p, ...added])
     inputRef.current?.focus()
@@ -367,7 +367,7 @@ export function ChatView({ chatId: initialId, projectId: initialProject, initial
     }
   }
 
-  // typed while Hob was still working: sent as soon as the reply is done
+  // typed while Wainscot was still working: sent as soon as the reply is done
   const [queued, setQueued] = useState<string | null>(null)
   useEffect(() => {
     if (requestId || !queued) return
@@ -432,7 +432,7 @@ export function ChatView({ chatId: initialId, projectId: initialProject, initial
       {queued && (
         <div data-testid="queued" className="fade-in mb-1.5 flex items-center gap-2 rounded-control bg-line/50 px-3 py-1.5 text-ui text-ink-soft">
           <Clock size={14} className="shrink-0 text-muted" />
-          <span className="min-w-0 flex-1 truncate">{t('Sends when Hob is done: {text}', { text: queued })}</span>
+          <span className="min-w-0 flex-1 truncate">{t('Sends when Wainscot is done: {text}', { text: queued })}</span>
           <button aria-label={t("Don't send")} title={t("Don't send")} onClick={() => { setInput(queued); setQueued(null) }} className="text-muted hover:text-ink"><X size={14} /></button>
         </div>
       )}
@@ -488,7 +488,7 @@ export function ChatView({ chatId: initialId, projectId: initialProject, initial
                 : <>
                     <h1 className="text-[clamp(24px,4vw,32px)] font-semibold leading-[1.2] tracking-[-.95px]">{t('What are we working on?')}</h1>
                     <p className="mt-2 text-[14px] leading-[22px] text-ink-soft">
-                      {tx('Private, on your computer. Drop in files, or {link}.', { link: <button data-testid="home-new-project" onClick={() => onNewProject()} className="underline underline-offset-2 hover:text-ink">{t('give Hob a folder to work in')}</button> })}
+                      {tx('Private, on your computer. Drop in files, or {link}.', { link: <button data-testid="home-new-project" onClick={() => onNewProject()} className="underline underline-offset-2 hover:text-ink">{t('give Wainscot a folder to work in')}</button> })}
                     </p>
                   </>}
               <div className="mt-6 text-start">{composer}</div>
@@ -567,7 +567,7 @@ export function ChatView({ chatId: initialId, projectId: initialProject, initial
             <ArrowDown size={16} strokeWidth={1.75} />
           </button>
           {composer}
-          <p className="mt-2 text-center text-meta text-muted">{t('Hob can make mistakes.')}</p>
+          <p className="mt-2 text-center text-meta text-muted">{t('Wainscot can make mistakes.')}</p>
         </div>
       )}
     </main>

@@ -24,7 +24,7 @@ export function useDictation(onText: (text: string) => void) {
   async function start() {
     setError(null)
     // the system prompt appears here the first time; after a "no", point to Settings
-    if (!(await hob.speech.mic())) return setError({ text: t('Hob needs microphone access for dictation.'), micSettings: true })
+    if (!(await hob.speech.mic())) return setError({ text: t('Wainscot needs microphone access for dictation.'), micSettings: true })
     if (!prepared.current) {
       prepared.current = hob.speech.prepare()
       prepared.current.catch(() => { prepared.current = null })
@@ -38,7 +38,7 @@ export function useDictation(onText: (text: string) => void) {
       console.error(err)
       const name = (err as Error).name
       setError(name === 'NotAllowedError' || name === 'SecurityError'
-        ? { text: t('Hob needs microphone access for dictation.'), micSettings: true }
+        ? { text: t('Wainscot needs microphone access for dictation.'), micSettings: true }
         : { text: name === 'NotFoundError' ? t('No microphone found.') : t("Couldn't start the microphone. Try again.") })
     }
   }

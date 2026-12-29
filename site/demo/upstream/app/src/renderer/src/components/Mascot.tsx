@@ -7,7 +7,7 @@ const smile = faceRects('smile').slice(2)
 const tint = tintMatrix()
 const rect = (r: Rect, i: number) => <rect key={i} x={r.x} y={r.y} width={r.w} height={r.h} fill={r.fill} />
 const glances = [{ x: -3, y: 0 }, { x: 3, y: 0 }, { x: 0, y: 0 }, { x: -2, y: 1 }, { x: 2, y: 1 }, { x: 0, y: -2 }]
-const greetings: Partial<Record<Expression, string>> = { content: 'Hob smiles.', wink: 'Hob winks.', laugh: 'Hob laughs.', skeptical: 'Hob raises an eyebrow.' }
+const greetings: Partial<Record<Expression, string>> = { content: 'Wainscot smiles.', wink: 'Wainscot winks.', laugh: 'Wainscot laughs.', skeptical: 'Wainscot raises an eyebrow.' }
 
 /** Setup and the empty chat are playful; the sidebar keeps a quiet face. */
 function usePlayfulFace(on: boolean) {
@@ -85,9 +85,9 @@ export function Mascot({ size = 96, alive = false, working = false, playful = fa
   const face = usePlayfulFace(alive && playful)
   const filter = `hob-tint-${useId().replace(/:/g, '')}`
   const artwork = (
-    <svg ref={face.ref} data-testid="mascot" data-expression={playful ? face.expression : working ? 'working' : 'smile'} width={size} height={size} viewBox="0 0 60 60" shapeRendering="crispEdges" role="img" aria-label="Hob" aria-hidden={playful || undefined}
+    <svg ref={face.ref} data-testid="mascot" data-expression={playful ? face.expression : working ? 'working' : 'smile'} width={size} height={size} viewBox="0 0 60 60" shapeRendering="crispEdges" role="img" aria-label="Wainscot" aria-hidden={playful || undefined}
       className={`hob-mascot overflow-visible shrink-0 ${alive && !playful ? 'hob-alive' : ''} ${working ? 'hob-working' : ''}`}>
-      {/* Hob's colour: the grey body art tinted */}
+      {/* Wainscot's colour: the grey body art tinted */}
       <defs><filter id={filter} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={tint} /></filter></defs>
       <ellipse cx="30" cy="62" rx="16" ry="2" fill="currentColor" opacity="0.08" />
       <svg width="60" height="60" viewBox="158 155.5 937 937">
@@ -102,7 +102,7 @@ export function Mascot({ size = 96, alive = false, working = false, playful = fa
       </g>
     </svg>
   )
-  return playful ? <button type="button" className="hob-interaction" aria-label="Say hello to Hob" onClick={face.sayHello}>
+  return playful ? <button type="button" className="hob-interaction" aria-label="Say hello to Wainscot" onClick={face.sayHello}>
     {artwork}<span className="sr-only" role="status">{face.reaction ? greetings[face.reaction] : ''}</span>
   </button> : artwork
 }

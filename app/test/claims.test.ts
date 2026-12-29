@@ -16,7 +16,7 @@ it("doesn't count plans, offers, questions or honest failures", () => {
     "I haven't renamed anything yet.",
     'Here is how they would be renamed:',
     'Want me to move them into a folder?',
-    "I couldn't move the files because Hob doesn't have access.",
+    "I couldn't move the files because Wainscot doesn't have access.",
     'Once you allow it, the files will be renamed.',
     'Should these be deleted?',
     'Here are the new names:\n```\nIMG_1.jpg → renamed.jpg\n```',

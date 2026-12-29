@@ -46,7 +46,7 @@ function withRunLine(name: string, instructions: string, files: Record<string, s
   return `${instructions.trim()}\n\nScripts in this skill: run them with run_python, passing ${missing.map((f) => `script "${name}/${f}"`).join(' or ')} and the inputs as args.`
 }
 
-/** Hob writes down a routine the user taught it, with the code that worked. Always asks: it changes how Hob behaves later. */
+/** Wainscot writes down a routine the user taught it, with the code that worked. Always asks: it changes how Wainscot behaves later. */
 export const saveSkillTool = (src: SkillSource): Tool<SaveArgs> => ({
   spec: {
     name: 'save_skill',
@@ -67,7 +67,7 @@ export const saveSkillTool = (src: SkillSource): Tool<SaveArgs> => ({
   },
   title: (a) => t('Saved the “{name}” skill', { name: nameOf(a.name) }),
   // a web page read in this message could be steering the model; a skill would keep that going in later chats
-  refuse: (_a, ctx) => (ctx.untrusted ? "Hob can't save skills after reading web pages in the same message. Tell the user to ask again in a new message." : undefined),
+  refuse: (_a, ctx) => (ctx.untrusted ? "Wainscot can't save skills after reading web pages in the same message. Tell the user to ask again in a new message." : undefined),
   action: () => ({ kind: 'app', ask: true }),
   ask: (a) => {
     const n = nameOf(a.name)

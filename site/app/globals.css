@@ -25,7 +25,7 @@ h1 { margin: 24px 0 0; font-size: clamp(36px, 7vw, 56px); line-height: 1.05; fon
 .button:hover { opacity: .85; }
 .note { margin-top: 14px; color: var(--muted); font-size: 14px; }
 
-/* the app window on a soft lavender glow, Hob's colour */
+/* the app window on a soft lavender glow, Wainscot's colour */
 .shot { max-width: 1040px; margin: 0 auto; padding: 0 0 24px; background: radial-gradient(ellipse 60% 55% at 50% 45%, var(--glow), transparent 70%); }
 .shot img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 48px rgba(28, 25, 23, .14)) drop-shadow(0 2px 6px rgba(28, 25, 23, .08)); }
 

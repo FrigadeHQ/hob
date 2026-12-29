@@ -1,5 +1,5 @@
 // The disk image's window background from dmg-background.svg (Electron's Chromium, no extra tools).
-// Run once per size: electron build/render-dmg.cjs 1  →  background.png; 2 → background@2x.png
+// Run once per size: electron build/render-dmg.cjs 1 or 2.
 const { app, BrowserWindow } = require('electron')
 const fs = require('fs')
 const path = require('path')
@@ -11,6 +11,10 @@ app.whenReady().then(async () => {
   await win.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(`<html><body style="margin:0">${svg}</body></html>`))
   await new Promise((r) => setTimeout(r, 400))
   const img = await win.webContents.capturePage({ x: 0, y: 0, width: w, height: h })
-  fs.writeFileSync(path.join(__dirname, scale === 2 ? 'background@2x.png' : 'background.png'), img.resize({ width: w, height: h }).toPNG())
+  const file = scale === 2 ? 'wainscot-background@2x.png' : 'wainscot-background.png'
+  fs.writeFileSync(path.join(__dirname, file), img.resize({ width: w, height: h }).toPNG())
   app.quit()
+}).catch((error) => {
+  console.error(error)
+  app.exit(1)
 })

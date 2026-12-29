@@ -54,8 +54,8 @@ async function build() {
     legalComments: 'inline',
   });
   const script = client.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
-  fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>\n<!-- Hob UI source: ${source.repository}/tree/${source.commit}. Scripted chart example; no Electron services. -->\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Hob chart demo</title><style>${css}</style></head><body><div id="preview">${markup}</div><script>${script}</script></body></html>\n`);
+  fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>\n<!-- Wainscot UI source: ${source.repository}/tree/${source.commit}. Scripted chart example; no Electron services. -->\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Wainscot chart demo</title><style>${css}</style></head><body><div id="preview">${markup}</div><script>${script}</script></body></html>\n`);
   fs.copyFileSync(path.join(here, 'upstream/LICENSE'), path.join(out, 'LICENSE.txt'));
-  console.log(`Built Hob demo from ${source.commit.slice(0, 7)}: ${markup.length} bytes of HTML, ${css.length} bytes of CSS.`);
+  console.log(`Built Wainscot demo from ${source.commit.slice(0, 7)}: ${markup.length} bytes of HTML, ${css.length} bytes of CSS.`);
 }
 build().catch(error => { console.error(error); process.exitCode = 1; });

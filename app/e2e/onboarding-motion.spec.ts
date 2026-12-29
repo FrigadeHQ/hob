@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { SetupState } from '../src/shared/types'
 
-test('Hob travels through setup into chat without fading out or losing a fast update', async () => {
+test('Wainscot travels through setup into chat without fading out or losing a fast update', async () => {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
     ...process.env, HOB_FAKE: '1', HOB_USER_DATA: mkdtempSync(join(tmpdir(), 'hob-motion-')),
   } })

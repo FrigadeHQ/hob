@@ -1,7 +1,7 @@
 import { Notification } from 'electron'
 import { t } from '../shared/i18n'
 
-/** checking again while Hob stays open for days */
+/** checking again while Wainscot stays open for days */
 const EVERY_MS = 4 * 60 * 60 * 1000
 
 /**
@@ -13,7 +13,7 @@ export function updatesOn(o: { packaged: boolean; fake: boolean; profile: boolea
   return o.platform !== 'linux' || o.appImage
 }
 
-/** Downloads a new version in the background; it installs the next time Hob quits. */
+/** Downloads a new version in the background; it installs the next time Wainscot quits. */
 export async function startUpdates(): Promise<void> {
   // loaded here: it reads Electron's app as it loads, which tests don't have
   const { autoUpdater } = (await import('electron-updater')).default
@@ -23,7 +23,7 @@ export async function startUpdates(): Promise<void> {
   autoUpdater.on('error', (err) => console.warn('checking for a new version failed', err.message))
   autoUpdater.on('update-downloaded', (info) => {
     if (!Notification.isSupported()) return
-    new Notification({ title: t('Hob {version} is ready', { version: info.version }), body: t('It installs the next time you quit Hob.') }).show()
+    new Notification({ title: t('Wainscot {version} is ready', { version: info.version }), body: t('It installs the next time you quit Wainscot.') }).show()
   })
   const check = () => { autoUpdater.checkForUpdates().catch(() => {}) }
   setTimeout(check, 30_000)

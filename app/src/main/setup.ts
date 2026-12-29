@@ -124,7 +124,7 @@ export class SetupController {
         this.hw = hw
         this.result = pick(hw, catalog.models)
         const r = this.result
-        if (!r.recommended) return this.set({ phase: 'error', message: t('Hob needs at least 8 GB of memory to run on this computer.') })
+        if (!r.recommended) return this.set({ phase: 'error', message: t('Wainscot needs at least 8 GB of memory to run on this computer.') })
 
         const settings = loadSettings(this.deps.settingsPath)
         const pending = this.choices().find((c) => c.model.id === settings.pendingModelId)
@@ -162,7 +162,7 @@ export class SetupController {
     return this.exclusive(() => this.install(target))
   }
 
-  /** The choose screen → Change: downloads go to a Hob folder in `dir`; free space (and models already there) are checked again */
+  /** The choose screen → Change: check free space and existing models on the selected drive again. */
   pickDownloads(dir: string) {
     if (this._state.phase !== 'choose' || !this.deps.downloads) return Promise.resolve()
     this.deps.downloads.move(dir)

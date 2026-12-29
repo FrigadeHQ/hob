@@ -16,7 +16,7 @@ import { registerIpc } from './ipc'
 import { Notices, type Notice } from './notify'
 import { removalPlan, removeAfterExit } from './uninstall'
 import { Store } from './store'
-import { migrateFilesDir, migrateProfile } from './migrate'
+import { defaultFilesDir, migrateFilesDir, migrateProfile } from './migrate'
 import { TITLE_BAR_HEIGHT, titleBarColors } from './titleBar'
 import { logToFile } from './log'
 import { pruneUndo } from './agent/journal'
@@ -44,15 +44,15 @@ const FAKE = process.env.HOB_FAKE === '1'
 if (process.platform === 'win32') app.setAppUserModelId('com.frigade.hob')
 /** with HOB_FAKE: the stand-in model, but the real tools (Python, web search, the image model), for the smoke test */
 const REAL_TOOLS = FAKE && process.env.HOB_REAL_TOOLS === '1'
-// One profile folder however Hob is started (dev, packaged, tests): ~/Library/Application Support/Hob etc.
-app.setName('Hob')
-// renamed from Garth (and Mabel, Thrum): carry an existing profile (models, chats, settings) over once
-if (!process.env.HOB_USER_DATA) migrateProfile(app.getPath('appData'))
-app.setPath('userData', process.env.HOB_USER_DATA ?? join(app.getPath('appData'), 'Hob'))
+// One profile folder however Wainscot is started (dev, packaged, tests): ~/Library/Application Support/Hob etc.
+app.setName('Wainscot')
+const profile = process.env.HOB_USER_DATA ?? migrateProfile(app.getPath('appData'))
+app.setPath('userData', profile)
+app.setPath('sessionData', profile)
 logToFile(join(app.getPath('userData'), 'logs', 'main.log'))
 process.on('unhandledRejection', (err) => console.error('unhandled rejection', err))
 
-// One Hob at a time: a second launch focuses the existing window instead of
+// One Wainscot at a time: a second launch focuses the existing window instead of
 // starting a second engine and a second download.
 if (!app.requestSingleInstanceLock()) app.quit()
 app.on('second-instance', () => {
@@ -175,7 +175,7 @@ app.whenReady().then(() => {
       }
     }
   }
-  const filesDir = () => loadSettings(paths.settings).filesDir ?? (process.env.HOB_USER_DATA ? join(paths.root, 'Files') : join(app.getPath('documents'), 'Hob'))
+  const filesDir = () => loadSettings(paths.settings).filesDir ?? (process.env.HOB_USER_DATA ? join(paths.root, 'Files') : defaultFilesDir(app.getPath('documents')))
   const speech = new SpeechModel(() => paths.speech, realRuntimeDeps)
   const allowed = (p: string) => isInside(filesDir(), p) || isInside(paths.speech, p) || store.listChats().some((c) => isInside(c.dir, p)) || store.knownFolders().some((g) => isInside(g, p))
   protocol.handle('hob-file', async (req) => {
@@ -184,7 +184,7 @@ app.whenReady().then(() => {
     // whole-file read: streaming through net.fetch ran at ~9 MB/s, which made the first dictation take 25 s
     try {
       const body = await readFile(p)
-      // the dictation worker fetches model files from here; only Hob's own pages can reach this scheme
+      // the dictation worker fetches model files from here; only Wainscot's own pages can reach this scheme
       return new Response(body, { headers: { 'content-type': mimeOf(p), 'content-length': String(body.length), 'access-control-allow-origin': '*' } })
     } catch {
       return new Response('Not found', { status: 404 })
@@ -226,7 +226,7 @@ app.whenReady().then(() => {
     onChange: () => win?.webContents.send('plugins:changed'),
   })
   app.on('before-quit', () => plugins.close())
-  // Hob's eyes: downloaded after the main model (when Hob "gets smarter"), started when a chat has an image
+  // Wainscot's eyes: downloaded after the main model (when Wainscot "gets smarter"), started when a chat has an image
   // what the vision model has to share the computer with: the main model, and the memory the graphics chip can use
   const room = async () => {
     const s = setup.state
@@ -280,9 +280,9 @@ app.whenReady().then(() => {
   })
   const removeHob = async () => {
     const plan = removalPlan({ platform: process.platform, packaged: app.isPackaged, profile: !!process.env.HOB_USER_DATA, execPath: process.execPath, appImage: process.env.APPIMAGE, data: app.getPath('userData'), downloads: paths.downloads })
-    // Windows: Hob's uninstaller removes the app and its data
+    // Windows: Wainscot's uninstaller removes the app and its data
     removeAfterExit(plan.folders, plan.uninstaller)
-    if (plan.app) await shell.trashItem(plan.app).catch((err) => console.warn('could not move Hob to the Trash', err))
+    if (plan.app) await shell.trashItem(plan.app).catch((err) => console.warn('could not move Wainscot to the Trash', err))
     app.quit()
   }
   const ipc = registerIpc({ win: () => win, setup, store, python, paths, filesDir, allowed, search, speech: FAKE ? undefined : speech, plugins, vision, accounts, notices, removeHob, fake: FAKE })
@@ -297,7 +297,7 @@ app.whenReady().then(() => {
       .then(() => python.ensureSearxng().catch((err) => console.warn('web search install failed; will retry on first search', err)))
       .catch((err) => console.warn('code tools install failed; will retry on first use', err))
   })
-  // dev runs use the plain Electron bundle; show Hob's icon in the Dock anyway
+  // dev runs use the plain Electron bundle; show Wainscot's icon in the Dock anyway
   if (process.platform === 'darwin' && !app.isPackaged && !BACKGROUND) app.dock?.setIcon(join(__dirname, '../../build/icon.png'))
   // no Dock icon and no activation: the window can't steal focus
   if (process.platform === 'darwin' && BACKGROUND) app.setActivationPolicy('accessory')

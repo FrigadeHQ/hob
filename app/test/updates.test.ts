@@ -3,7 +3,7 @@ import { updatesOn } from '../src/main/updates'
 
 const installed = { packaged: true, fake: false, profile: false, platform: 'darwin' as NodeJS.Platform, appImage: false }
 
-it('an installed Hob looks for new versions on Mac, Windows and Linux (AppImage)', () => {
+it('an installed Wainscot looks for new versions on Mac, Windows and Linux (AppImage)', () => {
   expect(updatesOn(installed)).toBe(true)
   expect(updatesOn({ ...installed, platform: 'win32' })).toBe(true)
   expect(updatesOn({ ...installed, platform: 'linux', appImage: true })).toBe(true)

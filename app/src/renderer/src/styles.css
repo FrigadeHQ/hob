@@ -11,7 +11,7 @@
 }
 
 /*
- * Hob design system
+ * Wainscot design system
  * Type: core sizes. meta 12 (labels, hints) · ui 13 (sidebar, steps, buttons) · body 15 (messages, composer) · title 22 (screen titles)
  * Color: paper (app) · sidebar · surface (composer, cards) · ink · ink-soft (secondary text) · muted (hints, placeholders) · line · line-strong · accent
  * Radius: 8 controls · 12 cards · 18 composer. Icons: lucide, 16px in UI, 14px in steps.
@@ -129,7 +129,7 @@ body {
   --tw-prose-td-borders: var(--color-line);
   --tw-prose-quotes: var(--color-ink);
   --tw-prose-quote-borders: var(--color-line-strong);
-  /* section breaks (---): Hob's soft divider, not the prose default (too bright in dark mode) */
+  /* section breaks (---): Wainscot's soft divider, not the prose default (too bright in dark mode) */
   --tw-prose-hr: var(--color-line);
 }
 .reply.prose :where(p, ul, ol, table, pre) { margin-top: 0.6em; margin-bottom: 0.6em; }
@@ -154,7 +154,7 @@ html[data-text-size="large"] { --reply-step: 2px; }
 /* new text fades in instead of popping */
 @keyframes fade-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
 .fade-in { animation: fade-in 400ms ease-out both; }
-/* First loading screen: Hob, then the status, then the reassurance. */
+/* First loading screen: Wainscot, then the status, then the reassurance. */
 @keyframes setup-appear { from { opacity: 0; } to { opacity: 1; } }
 .setup-status { animation: setup-appear 400ms ease-out 150ms both; }
 .setup-assurance { animation: setup-appear 400ms ease-out 450ms both; }
@@ -168,8 +168,8 @@ html[data-text-size="large"] { --reply-step: 2px; }
 .fw { animation: fw 650ms cubic-bezier(0.2, 0.6, 0.2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .reveal, .pop, .fade-in, .fw, .setup-status, .setup-assurance { animation: none; } }
 
-/* Carry Hob between screens at full opacity; only the surrounding content fades. */
-/* Keep the chat live while Hob arrives, instead of capturing the whole document. */
+/* Carry Wainscot between screens at full opacity; only the surrounding content fades. */
+/* Keep the chat live while Wainscot arrives, instead of capturing the whole document. */
 :root { view-transition-name: none; }
 .onboarding { view-transition-name: setup-screen; background: var(--color-paper); }
 .onboarding-mascot .hob-mascot, .chat-greeting .hob-mascot { view-transition-name: hob-setup; }
@@ -278,7 +278,7 @@ html[data-text-size="large"] { --reply-step: 2px; }
 body:has(> [data-scrim]) #root [data-scrim], body > [data-scrim]:has(~ [data-scrim]) { background-color: transparent; }
 body:has(#root [data-scrim]) > [data-scrim], body > [data-scrim] ~ [data-scrim] { animation: none; }
 
-/* One Hob at a time: the greeting shows Hob until a conversation starts. */
+/* One Wainscot at a time: the greeting shows Wainscot until a conversation starts. */
 .status-presence { width: 24px; height: 24px; flex: none; display: flex; align-items: center; justify-content: center; }
 .status-presence:has(.hob-mascot) > .status-dot { display: none; }
 #root:has(.chat-greeting) .status-presence .hob-interaction { display: none; }

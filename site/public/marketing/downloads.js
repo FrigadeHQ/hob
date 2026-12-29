@@ -1,5 +1,5 @@
 const releaseRoot = 'https://github.com/FrigadeHQ/hob/releases/latest/download/';
-const installers = { Mac: 'Hob-mac-arm64.dmg', Windows: 'Hob-windows-x64.exe', Linux: 'Hob-linux-x86_64.AppImage' };
+const installers = { Mac: 'Wainscot-mac-arm64.dmg', Windows: 'Wainscot-windows-x64.exe', Linux: 'Wainscot-linux-x86_64.AppImage' };
 const platformInfo = navigator.userAgentData?.platform || navigator.userAgent || '';
 const mobile = navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod|CrOS/i.test(platformInfo) || (/Mac/i.test(platformInfo) && navigator.maxTouchPoints > 1);
 const platform = mobile ? null : /Mac/i.test(platformInfo) ? 'Mac' : /Win/i.test(platformInfo) ? 'Windows' : /Linux/i.test(platformInfo) ? 'Linux' : null;
@@ -18,7 +18,7 @@ for (const menu of downloadMenus) {
   const summary = menu.querySelector('summary');
   if (!platform) {
     summary.classList.add('button');
-    summary.querySelector('span').textContent = 'Download Hob';
+    summary.querySelector('span').textContent = 'Download Wainscot';
   }
   menu.addEventListener('keydown', event => {
     if (event.key === 'Escape') { menu.open = false; summary.focus(); }

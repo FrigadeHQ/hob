@@ -1,5 +1,5 @@
 #!/bin/sh
-# A new Hob for Mac, Windows and Linux: sh app/scripts/release.sh 0.2.0
+# A new Wainscot for Mac, Windows and Linux: sh app/scripts/release.sh 0.2.0
 # Sets the version, commits, tags v0.2.0 and pushes. GitHub Actions (.github/workflows/release.yml) builds,
 # signs and publishes the release; the download links and installed copies pick it up from there.
 set -e
@@ -14,10 +14,10 @@ node -e '
 const fs = require("fs"); const p = "app/package.json"; const j = JSON.parse(fs.readFileSync(p, "utf8"))
 j.version = process.argv[1]; fs.writeFileSync(p, JSON.stringify(j, null, 2) + "\n")
 ' "$VERSION"
-git commit -qm "Hob $VERSION" app/package.json
+git commit -qm "Wainscot $VERSION" app/package.json
 git tag "v$VERSION"
 git push -q origin main "v$VERSION"
-echo "Building Hob $VERSION: https://github.com/FrigadeHQ/hob/actions/workflows/release.yml"
+echo "Building Wainscot $VERSION: https://github.com/FrigadeHQ/hob/actions/workflows/release.yml"
 if command -v gh >/dev/null; then
   sleep 15
   gh run watch --exit-status "$(gh run list --workflow release.yml --branch "v$VERSION" --limit 1 --json databaseId --jq '.[0].databaseId')" >/dev/null

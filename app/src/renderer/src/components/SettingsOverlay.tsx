@@ -36,7 +36,7 @@ function GeneralSettings() {
   return (
     <>
       <Heading>{t('Language')}</Heading>
-      <Row label={t('Language')} help={t("Hob's menus and buttons. Hob answers in the language you write in.")}>
+      <Row label={t('Language')} help={t("Wainscot's menus and buttons. Wainscot answers in the language you write in.")}>
         <select data-testid="settings-language" value={s?.language ?? ''} onChange={(e) => pickLanguage(e.target.value)}
           className="rounded-control border border-line-strong bg-surface px-2 py-1 text-ui outline-none">
           <option value="">{t('Same as computer ({name})', { name: LOCALES.find((l) => l.id === s?.systemLocale)?.name ?? 'English' })}</option>
@@ -49,7 +49,7 @@ function GeneralSettings() {
           { id: 'system', label: <Monitor size={15} />, title: t('Match the system') }, { id: 'light', label: <Sun size={15} />, title: t('Light') }, { id: 'dark', label: <Moon size={15} />, title: t('Dark') },
         ]} />
       </Row>
-      <Row label={t('Reply text size')} help={t("Changes Hob's replies in chat.")}>
+      <Row label={t('Reply text size')} help={t("Changes Wainscot's replies in chat.")}>
         <Segmented<TextSize> testId="text-size" value={size} onChange={(v) => { setSize(v); appearance.setTextSize(v) }} options={[
           { id: 'small', label: t('Small') }, { id: 'medium', label: t('Medium') }, { id: 'large', label: t('Large') },
         ]} />

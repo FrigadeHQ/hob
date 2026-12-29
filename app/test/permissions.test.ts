@@ -30,7 +30,7 @@ it('web: automatic when on (the default), denied when switched off', () => {
   expect(decide({ kind: 'web' }, ctx()).verdict).toBe('deny')
 })
 
-it("a folder Hob can't use yet: asks the user for access to it instead of refusing", () => {
+it("a folder Wainscot can't use yet: asks the user for access to it instead of refusing", () => {
   const home = join(root, 'home'); const photos = join(home, 'Desktop', 'hob-test')
   mkdirSync(photos, { recursive: true })
   expect(decide({ kind: 'read', paths: [photos] }, ctx({ home }))).toEqual({ verdict: 'grant', folder: photos })
@@ -63,16 +63,16 @@ it('project folders: reads and new files are automatic; changing what is there a
   expect(decide({ kind: 'create', paths: [join(chat, 'out.png'), join(proj, 'out.png')] }, c).verdict).toBe('auto')
 })
 
-it('folders the user picks for a project: says why Hob cannot use some', () => {
+it('folders the user picks for a project: says why Wainscot cannot use some', () => {
   const home = join(root, 'h'); const docs = join(home, 'Documents'); const lib = join(home, 'Library', 'Mail'); const ssh = join(home, '.ssh')
   for (const d of [docs, lib, ssh]) mkdirSync(d, { recursive: true })
   expect(folderProblem(docs, home)).toBeUndefined()
   expect(folderProblem(home, home)).toMatch(/inside your home folder/)
   expect(folderProblem(root, home)).toMatch(/inside your home folder/)
-  expect(folderProblem(lib, home)).toBe("Hob can't use that folder.")
-  expect(folderProblem(ssh, home)).toBe("Hob can't use that folder.")
+  expect(folderProblem(lib, home)).toBe("Wainscot can't use that folder.")
+  expect(folderProblem(ssh, home)).toBe("Wainscot can't use that folder.")
   expect(folderProblem(join(home, 'gone'), home)).toBe("Can't find this folder.")
-  expect(folderProblem(join(docs, "Hob data"), home, [docs])).toBe("That's Hob's own folder.")
+  expect(folderProblem(join(docs, "Wainscot data"), home, [docs])).toBe("That's Wainscot's own folder.")
 })
 
 it('the deny reason tells the user how to add a folder', () => {
@@ -89,11 +89,11 @@ it('project folders: new hidden files (.git/hooks, .envrc) and anything after we
   expect(decide({ kind: 'create', paths: [join(proj, 'notes.txt')] }, { ...c, untrusted: true }).verdict).toBe('ask')
 })
 
-it("Hob's own files folder can't be a project folder", () => {
-  const home = join(root, 'h2'); const docs = join(home, 'Documents'); const files = join(docs, 'Hob')
+it("Wainscot's own files folder can't be a project folder", () => {
+  const home = join(root, 'h2'); const docs = join(home, 'Documents'); const files = join(docs, 'Wainscot')
   mkdirSync(files, { recursive: true })
-  expect(folderProblem(docs, home, [files])).toBe("That's Hob's own folder.")
-  expect(folderProblem(files, home, [files])).toBe("That's Hob's own folder.")
+  expect(folderProblem(docs, home, [files])).toBe("That's Wainscot's own folder.")
+  expect(folderProblem(files, home, [files])).toBe("That's Wainscot's own folder.")
 })
 
 it.runIf(process.platform === 'darwin')('a path typed in other letter case is still the home folder, Library or a hidden folder', () => {
@@ -107,7 +107,7 @@ it.runIf(process.platform === 'linux')('Linux system folders are never offered',
   for (const p of ['/proc/self', '/sys/kernel', '/boot', '/root', '/run/user']) expect(accessFolder(p, '/home/me')).toBeUndefined()
 })
 
-it('a mistyped path next to a folder Hob can use: the refusal suggests the right one', () => {
+it('a mistyped path next to a folder Wainscot can use: the refusal suggests the right one', () => {
   const typo = join(root, 'Downlaods-x', '..', 'typo', 'Downloads', 'IMG_1.jpg').replace('typo', 'tpyo')
   const d = decide({ kind: 'change', paths: [typo] }, ctx())
   expect(d.verdict).toBe('deny')
@@ -144,7 +144,7 @@ it("reading something that doesn't exist says so, instead of asking for the fold
   expect(decide({ kind: 'read', paths: [other] }, ctx({ home: root })).verdict).toBe('grant')
 })
 
-it("a missing path Hob couldn't use anyway still says how to add a folder, not that it's missing", () => {
+it("a missing path Wainscot couldn't use anyway still says how to add a folder, not that it's missing", () => {
   // Windows has no /etc: the refusal is about where it is, as on other systems
   const d = decide({ kind: 'read', paths: ['/etc/hob-no-such-file'] }, ctx())
   expect(d.verdict).toBe('deny')

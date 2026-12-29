@@ -13,3 +13,6 @@ app/e2e/zz-fixtures/
 app/dist/
 app/resources/bin/
 app/release/
+app/build/wainscot-background.png
+app/build/wainscot-background@2x.png
+docs/assets/wainscot-logo.png

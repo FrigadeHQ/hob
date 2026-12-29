@@ -1,5 +1,5 @@
 /**
- * Hob's face, in pixels on a 60×60 grid, drawn over the Iris SVG (assets/hob-body.svg).
+ * Wainscot's face, in pixels on a 60×60 grid, drawn over the Iris SVG (assets/wainscot-body.svg).
  * Shared by the app (animated) and the icon script.
  */
 export type Expression = 'smile' | 'skeptical' | 'blink' | 'neutral' | 'neutral-blink' | 'content' | 'wink' | 'laugh'

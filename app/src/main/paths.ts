@@ -1,5 +1,5 @@
 import { join } from 'node:path'
-import { mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync } from 'node:fs'
 import { loadSettings, updateSettings } from './settings'
 
 export function makePaths(userData: string) {
@@ -21,11 +21,15 @@ export function makePaths(userData: string) {
     runTmp: join(userData, 'run-tmp'),
     /** plugins the user added */
     plugins: join(userData, 'plugins'),
-    /** Hob's eyes: the vision model and llama.cpp's server */
+    /** Wainscot's eyes: the vision model and llama.cpp's server */
     get vision() { return join(downloads, 'vision') },
-    /** downloads go to a Hob folder there from now on (a drive with more space) */
+    /** Keep the selected folder on this drive, or reuse Hob's downloads in place. */
     setDownloads(dir: string) {
-      downloads = join(dir, 'Hob')
+      const legacy = join(dir, 'Hob')
+      const current = join(dir, 'Wainscot')
+      if (downloads !== legacy && downloads !== current) {
+        downloads = existsSync(join(legacy, 'models')) ? legacy : current
+      }
       updateSettings(settings, { downloadsDir: downloads })
       makeDownloadDirs()
     },

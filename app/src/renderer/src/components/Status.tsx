@@ -30,7 +30,7 @@ function Tooltip({ content, children }: { content: React.ReactNode; children: Re
   )
 }
 
-/** Hob's eyes download after the main model; shown here until they're ready */
+/** Wainscot's eyes download after the main model; shown here until they're ready */
 function useVision() {
   const [v, setV] = useState<VisionState>({ phase: 'off' })
   useEffect(() => { void hob.vision.getState().then(setV); return hob.vision.onState(setV) }, [])
@@ -45,7 +45,7 @@ export function Status({ state, working = false }: { state: SetupState; working?
     return (
       <span className="flex min-w-0 items-center gap-2 text-meta text-ink-soft">
         <span className="status-presence"><span className="size-1.5 rounded-full bg-amber-500 motion-safe:animate-pulse" /></span>
-        <Tooltip content={<><span className="block font-medium">{t('Hob is ready to use')}</span><span className="block text-ink-soft">{t("It's adding photo support, so it can look at images and screenshots: {percent}%.", { percent: pct })}</span></>}>
+        <Tooltip content={<><span className="block font-medium">{t('Wainscot is ready to use')}</span><span className="block text-ink-soft">{t("It's adding photo support, so it can look at images and screenshots: {percent}%.", { percent: pct })}</span></>}>
           <span data-testid="status" tabIndex={0} className="flex items-center gap-2 cursor-default outline-none">
             <span>{t('Adding photo support… {percent}%', { percent: pct })}</span>
           </span>
@@ -57,14 +57,14 @@ export function Status({ state, working = false }: { state: SetupState; working?
   const label = state.phase === 'downloading' ? (state.note ?? (state.initialUpgrade ? t('Getting smarter…') : t('Downloading {name}…', { name: state.target.name }))) : (state.note ?? (working ? t('Working…') : t('Ready')))
   const tip = state.phase === 'downloading' ? (
     <>
-      <span className="block font-medium">{state.chatReady ? t('Hob is ready to use') : t('Setting up Hob')}</span>
+      <span className="block font-medium">{state.chatReady ? t('Wainscot is ready to use') : t('Setting up Wainscot')}</span>
       <span className="block text-ink-soft">
         {(() => {
           const v = { name: state.target.name, done: gbOf(state.target.sizeGB * Math.min(1, state.progress)), total: gbOf(state.target.sizeGB), time: timeLeft(state.etaSec) }
           return v.time ? t('Downloading {name}: {done} of {total} GB, {time}.', v) : t('Downloading {name}: {done} of {total} GB.', v)
         })()}
       </span>
-      {state.chatReady && <span className="mt-1 block text-ink-soft">{t("Hob switches to it by itself when it's done.")}</span>}
+      {state.chatReady && <span className="mt-1 block text-ink-soft">{t("Wainscot switches to it by itself when it's done.")}</span>}
     </>
   ) : (
     <>
@@ -74,7 +74,7 @@ export function Status({ state, working = false }: { state: SetupState; working?
   )
   return (
     <span className="flex min-w-0 items-center gap-2 text-meta text-ink-soft">
-      {/* one tooltip for Hob and the words beside it */}
+      {/* one tooltip for Wainscot and the words beside it */}
       <Tooltip content={tip}>
         <span className="flex min-w-0 items-center gap-2">
           <span className="status-presence">
