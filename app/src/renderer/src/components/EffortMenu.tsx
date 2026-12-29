@@ -4,7 +4,7 @@ import { hob } from '../api'
 import { DEFAULT_EFFORT, EFFORTS, type Effort } from '../../../shared/effort'
 import { t } from '../../../shared/i18n'
 
-/** Beside the mic: how long Hob thinks before it answers. Kept in settings, for every chat. */
+/** Beside the mic: how long Wainscot thinks before it answers. Kept in settings, for every chat. */
 export function EffortMenu() {
   const [open, setOpen] = useState(false)
   const [effort, setEffort] = useState<Effort>(DEFAULT_EFFORT)
@@ -20,14 +20,14 @@ export function EffortMenu() {
   const current = EFFORTS.find((e) => e.id === effort) ?? EFFORTS[1]
   return (
     <div ref={box} className="relative">
-      <button type="button" data-testid="effort" aria-label={t('Thinking: {effort}', { effort: t(current.label) })} title={t('How long Hob thinks before it answers')} aria-expanded={open}
+      <button type="button" data-testid="effort" aria-label={t('Thinking: {effort}', { effort: t(current.label) })} title={t('How long Wainscot thinks before it answers')} aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
         className="no-drag inline-flex h-8 items-center gap-1.5 rounded-control px-2 text-meta text-ink-soft transition-colors hover:bg-line/70 hover:text-ink">
         <Gauge size={14} strokeWidth={1.75} />{t(current.label)}<ChevronDown size={12} className="text-muted" />
       </button>
       {open && (
         <div data-testid="effort-options" role="menu" className="pop absolute bottom-full end-0 z-30 mb-2 w-64 rounded-card border border-line bg-surface p-1 shadow-lg">
-          <p className="px-2.5 pt-1.5 pb-1 text-meta text-muted">{t('How long Hob thinks')}</p>
+          <p className="px-2.5 pt-1.5 pb-1 text-meta text-muted">{t('How long Wainscot thinks')}</p>
           {EFFORTS.map((e) => (
             <button key={e.id} role="menuitemradio" aria-checked={e.id === effort} data-testid="effort-option" onClick={() => pick(e.id)}
               className="flex w-full items-start gap-2 rounded-control px-2.5 py-1.5 text-start hover:bg-line/70">

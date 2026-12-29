@@ -1,8 +1,8 @@
-# Hob hero UI
+# Wainscot hero UI
 
 The hero reconstructs Christian's `HobExample2.mp4` using the actual open-source app UI, pinned in `source.json`. It types the prompt, briefly shows the actual drop zone, attaches `q3-sales.xlsx`, sends, shows the working states, renders the chart, streams the response, and holds the finished result before repeating.
 
-The vendored app files are unchanged and retain their MIT license. `Hero.tsx` follows App/Chat's composition and uses the real Sidebar, Composer, AttachmentChip, Mascot, WorkLog, ChartCard, CopyButton, and starter code. The chart uses the app's Recharts renderer, colors, axes, and export affordance. Its fixture reproduces the four bar heights visible in the recording; it is not the underlying spreadsheet. No customer file is included.
+The vendored files retain their MIT license. The local copy uses Wainscot labels and retains the pinned `hob-body.png` artwork. `Hero.tsx` follows App/Chat's composition and uses the real Sidebar, Composer, AttachmentChip, Mascot, WorkLog, ChartCard, CopyButton, and starter code. The chart uses the app's Recharts renderer, colors, axes, and export affordance. Its fixture reproduces the four bar heights visible in the recording; it is not the underlying spreadsheet. No customer file is included.
 
 `sequence.ts` defines this single example and its condensed presentation timing. `Demo.tsx` runs it only while the hero is visible, freezes the clock in hidden tabs, and shows the finished result for reduced motion. The 17.2-second loop leaves 6.3 seconds between sending and the chart, including the real Thinking and Running code states, then holds the completed result for 4.2 seconds. There are no visitor controls or live AI calls. The app's `Worked for 33s` label is retained from the recording, not used as a benchmark claim.
 

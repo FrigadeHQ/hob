@@ -66,7 +66,7 @@ test('calm setup: bounded picker, real progress, finishing, and single-model det
     await page.keyboard.press('Escape')
     await expect(page.getByRole('button', { name: 'Download details' })).toBeFocused()
     await send({ phase: 'probing', firstRun: true })
-    await expect(page.getByTestId('setup-probing')).toContainText('Starting Hob…')
+    await expect(page.getByTestId('setup-probing')).toContainText('Starting Wainscot…')
     await expect(change).not.toBeVisible()
     const recommendation = await page.evaluate(() => window.hob.setup.getState())
     await send(recommendation)

@@ -3,7 +3,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-test('Hob follows the cursor in the greeting and settles in the sidebar', async () => {
+test('Wainscot follows the cursor in the greeting and settles in the sidebar', async () => {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: { ...process.env, HOB_FAKE: '1', HOB_USER_DATA: mkdtempSync(join(tmpdir(), 'hob-e2e-')) } })
   try {
     const page = await app.firstWindow()
@@ -16,10 +16,10 @@ test('Hob follows the cursor in the greeting and settles in the sidebar', async 
     await expect(mascot).toHaveCount(1)
     await expect(mascot).toHaveAttribute('width', '48')
     // The approved Iris artwork keeps its own vector shading and colours.
-    await expect(mascot.locator('image')).toHaveAttribute('href', /hob-body-.*\.svg$/)
+    await expect(mascot.locator('image')).toHaveAttribute('href', /wainscot-body-.*\.svg$/)
     await expect(mascot.locator('filter')).toHaveCount(0)
     await expect(sidebarMascot).toBeHidden()
-    await expect(page.getByTestId('sidebar').getByRole('button', { name: 'Say hello to Hob' })).toBeHidden()
+    await expect(page.getByTestId('sidebar').getByRole('button', { name: 'Say hello to Wainscot' })).toBeHidden()
     await page.evaluate(() => document.fonts.ready)
     expect(await page.evaluate(() => document.fonts.check('16px "Hanken Grotesk"'))).toBe(true)
     if (process.env.HOB_SHOTS) await page.screenshot({ path: join(process.env.HOB_SHOTS, 'chat-new-light.png') })
@@ -73,7 +73,7 @@ test('Hob follows the cursor in the greeting and settles in the sidebar', async 
   } finally { await app.close() }
 })
 
-test('setup Hob follows the cursor, looks around, and respects reduced motion', async () => {
+test('setup Wainscot follows the cursor, looks around, and respects reduced motion', async () => {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: { ...process.env, HOB_FAKE: '1', HOB_USER_DATA: mkdtempSync(join(tmpdir(), 'hob-e2e-')) } })
   try {
     const page = await app.firstWindow()
@@ -127,7 +127,7 @@ test('setup Hob follows the cursor, looks around, and respects reduced motion', 
   } finally { await app.close() }
 })
 
-test('a happier Hob responds to clicks and keys, then forgives a flurry of clicks', async () => {
+test('a happier Wainscot responds to clicks and keys, then forgives a flurry of clicks', async () => {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
     ...process.env, HOB_FAKE: '1', HOB_USER_DATA: mkdtempSync(join(tmpdir(), 'hob-reactions-')),
   } })
@@ -138,7 +138,7 @@ test('a happier Hob responds to clicks and keys, then forgives a flurry of click
     await page.clock.install()
     await page.clock.pauseAt(new Date(Date.now()))
     const mascot = page.getByTestId('mascot')
-    const hello = page.getByRole('button', { name: 'Say hello to Hob' })
+    const hello = page.getByRole('button', { name: 'Say hello to Wainscot' })
     await expect(mascot).toHaveAttribute('data-expression', 'smile')
     const original = await page.locator('.onboarding-mascot').boundingBox()
     await hello.click()
@@ -147,7 +147,7 @@ test('a happier Hob responds to clicks and keys, then forgives a flurry of click
     await expect(mascot).toHaveAttribute('data-expression', 'wink')
     await hello.click()
     await expect(mascot).toHaveAttribute('data-expression', 'laugh')
-    await expect(hello.getByRole('status')).toHaveText('Hob laughs.')
+    await expect(hello.getByRole('status')).toHaveText('Wainscot laughs.')
     for (let i = 0; i < 3; i++) await hello.click()
     await expect(mascot).toHaveAttribute('data-expression', 'skeptical')
     await page.clock.runFor(2000)
@@ -174,17 +174,17 @@ test('a happier Hob responds to clicks and keys, then forgives a flurry of click
     await expect(page.getByTestId('status')).toHaveText('Ready')
     const sidebar = page.getByTestId('sidebar')
     const littleHob = sidebar.getByTestId('mascot')
-    const littleHello = sidebar.getByRole('button', { name: 'Say hello to Hob' })
+    const littleHello = sidebar.getByRole('button', { name: 'Say hello to Wainscot' })
     await expect(littleHello).toBeVisible()
     await expect(hello).toHaveCount(1)
     await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000))
     const resting = await littleHob.boundingBox()
-    // the corner Hob laughs at each click, and a flurry of them raises an eyebrow
+    // the corner Wainscot laughs at each click, and a flurry of them raises an eyebrow
     for (const expression of ['laugh', 'laugh', 'laugh', 'laugh', 'laugh', 'skeptical']) {
       await littleHello.click()
       await expect(littleHob).toHaveAttribute('data-expression', expression)
     }
-    await expect(littleHello.getByRole('status')).toHaveText('Hob raises an eyebrow.')
+    await expect(littleHello.getByRole('status')).toHaveText('Wainscot raises an eyebrow.')
     await page.clock.runFor(2000)
     await expect(littleHob).toHaveAttribute('data-expression', 'smile')
     await littleHello.focus()
@@ -211,11 +211,11 @@ test('a happier Hob responds to clicks and keys, then forgives a flurry of click
     await expect(page.getByTestId('status')).toHaveText('Ready')
     await page.getByTestId('new-chat').click()
     await expect(littleHello).toBeHidden()
-    await expect(page.getByRole('button', { name: 'Say hello to Hob' })).toHaveCount(1)
+    await expect(page.getByRole('button', { name: 'Say hello to Wainscot' })).toHaveCount(1)
   } finally { await app.close() }
 })
 
-test('Hob in the corner shows what "Ready" shows, and laughs when clicked', async () => {
+test('Wainscot in the corner shows what "Ready" shows, and laughs when clicked', async () => {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
     ...process.env, HOB_FAKE: '1', HOB_USER_DATA: mkdtempSync(join(tmpdir(), 'hob-corner-')),
   } })
@@ -223,7 +223,7 @@ test('Hob in the corner shows what "Ready" shows, and laughs when clicked', asyn
     const page = await app.firstWindow()
     await page.getByTestId('setup-download').click()
     await expect(page.getByTestId('status')).toHaveText(/^Ready$/, { timeout: 20_000 })
-    // the corner Hob shows once a chat is open (the new-chat screen has the big one)
+    // the corner Wainscot shows once a chat is open (the new-chat screen has the big one)
     await page.getByTestId('composer-input').fill('hi')
     await page.getByTestId('composer-send').click()
     await expect(page.getByTestId('message-assistant').last()).toContainText('You said: hi')

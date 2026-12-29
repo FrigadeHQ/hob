@@ -12,10 +12,10 @@ describe('makePaths', () => {
     expect([p.downloads, p.models, p.vision, p.speech]).toEqual([data, join(data, 'models'), join(data, 'vision'), join(data, 'speech')])
 
     p.setDownloads(drive)
-    // a folder of its own, so it's clear what it is and removing Hob can take all of it
-    const hob = join(drive, 'Hob')
-    expect([p.downloads, p.models, p.vision, p.speech]).toEqual([hob, join(hob, 'models'), join(hob, 'vision'), join(hob, 'speech')])
-    expect(makePaths(data).models).toBe(join(hob, 'models'))
+    // a folder of its own, so it's clear what it is and removing Wainscot can take all of it
+    const folder = join(drive, 'Wainscot')
+    expect([p.downloads, p.models, p.vision, p.speech]).toEqual([folder, join(folder, 'models'), join(folder, 'vision'), join(folder, 'speech')])
+    expect(makePaths(data).models).toBe(join(folder, 'models'))
     // chats and settings stay put
     expect(p.db).toBe(join(data, 'hob.db'))
   })

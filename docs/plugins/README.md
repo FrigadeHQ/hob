@@ -1,21 +1,21 @@
-# Hob plugins
+# Wainscot plugins
 
 A plugin is a folder with a `hob-plugin.json`. It can add any mix of:
 
 - **Skills**: plain-English instructions for a kind of task. Anyone can write one.
-- **Python tools**: small scripts Hob can call. They run in Hob's sandbox.
+- **Python tools**: small scripts Wainscot can call. They run in Wainscot's sandbox.
 - **Connectors**: any [MCP](https://modelcontextprotocol.io) server: a program on this computer, or an online one at a link.
 
-Hob also installs **MCP bundles** (`.mcpb`, the format Claude Desktop uses) as they are.
+Wainscot also installs **MCP bundles** (`.mcpb`, the format Claude Desktop uses) as they are.
 
-Hob's own Web search, Code & charts and PDF features are built-in plugins in this same format. See [`app/plugins/`](../../app/plugins).
+Wainscot's own Web search, Code & charts and PDF features are built-in plugins in this same format. See [`app/plugins/`](../../app/plugins).
 
 ## Pages
 
 | | |
 |---|---|
 | [Skills](skills.md) | Plain-English instructions for a kind of task. Anyone can write one, in 5 minutes. |
-| [Python tools](python-tools.md) | Small scripts Hob can call, run in Hob's sandbox. |
+| [Python tools](python-tools.md) | Small scripts Wainscot can call, run in Wainscot's sandbox. |
 | [Connectors (MCP)](connectors.md) | Any MCP server, on this computer or online, plus `.mcpb` bundles. |
 | [Reference](reference.md) | Every `hob-plugin.json` field, settings, home screen starters. |
 

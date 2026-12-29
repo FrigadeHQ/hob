@@ -1,9 +1,49 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
-import { migrateFilesDir, migrateProfile } from '../src/main/migrate'
+import { defaultFilesDir, migrateFilesDir, migrateProfile } from '../src/main/migrate'
+import { makePaths } from '../src/main/paths'
+import { loadSettings } from '../src/main/settings'
 import { Store } from '../src/main/store'
+
+it('Wainscot reopens Hob chats, settings and models in place, including on another drive', () => {
+  const root = mkdtempSync(join(tmpdir(), 'wainscot-upgrade-'))
+  const profile = join(root, 'Hob')
+  const docs = join(root, 'Documents')
+  const chat = join(docs, 'Hob', 'chat')
+  const attachment = join(chat, 'notes.txt')
+  const drive = join(root, 'drive')
+  const downloadsDir = join(drive, 'Hob')
+  const settings = { theme: 'dark', activeModelId: 'model', downloadsDir }
+  try {
+    mkdirSync(profile)
+    expect(defaultFilesDir(docs)).toBe(join(docs, 'Wainscot'))
+    mkdirSync(chat, { recursive: true })
+    writeFileSync(attachment, 'notes')
+    mkdirSync(join(downloadsDir, 'models'), { recursive: true })
+    writeFileSync(join(downloadsDir, 'models', 'model.gguf'), 'model')
+    writeFileSync(join(profile, 'settings.json'), JSON.stringify(settings))
+    const old = new Store(join(profile, 'hob.db'))
+    old.createChat('c', chat)
+    old.addMessage('c', { role: 'user', content: 'hello', attachments: [{ name: 'notes.txt', path: attachment, sizeBytes: 5 }] })
+    old.close()
+
+    const paths = makePaths(migrateProfile(root))
+    expect(paths.root).toBe(profile)
+    expect(loadSettings(paths.settings)).toEqual(settings)
+    expect(paths.downloads).toBe(downloadsDir)
+    paths.setDownloads(drive)
+    expect(readFileSync(join(paths.models, 'model.gguf'), 'utf8')).toBe('model')
+    const current = new Store(paths.db)
+    try {
+      expect(current.getChat('c')?.dir).toBe(join(defaultFilesDir(docs), 'chat'))
+      const [message] = current.messages('c')
+      expect(message.content).toBe('hello')
+      expect(readFileSync(message.attachments[0].path, 'utf8')).toBe('notes')
+    } finally { current.close() }
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
 
 it('moves the old Thrum profile to Hob once, renaming the database', () => {
   const appData = mkdtempSync(join(tmpdir(), 'hob-mig-'))

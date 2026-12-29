@@ -47,13 +47,13 @@ export type IpcDeps = {
   /** absent in fake mode: dictation returns a fixed sentence */
   speech?: SpeechModel
   plugins: PluginRegistry
-  /** Hob's eyes: state for the UI, and asking about an image */
+  /** Wainscot's eyes: state for the UI, and asking about an image */
   /** the Google or Microsoft account for calendar and email */
   accounts: AccountsLike
   vision?: { state(): VisionState; onState(cb: (s: VisionState) => void): void; ask(image: string, question: string, signal?: AbortSignal): Promise<string>; retry(): void }
-  /** a reply finished or Hob is waiting, while the person is in another app */
+  /** a reply finished or Wainscot is waiting, while the person is in another app */
   notices?: Notices
-  /** Settings → Remove Hob */
+  /** Settings → Remove Wainscot */
   removeHob(): Promise<void>
   fake?: boolean
 }
@@ -85,7 +85,7 @@ export function registerIpc(d: IpcDeps): { openPluginFile(path: string): Promise
   ipcMain.handle('setup:retry', () => { void d.setup.retry() })
   ipcMain.handle('setup:pickDownloads', async () => {
     const win = d.win()
-    const opts: OpenDialogOptions = { title: t('Where should Hob save its downloads?'), properties: ['openDirectory', 'createDirectory'] }
+    const opts: OpenDialogOptions = { title: t('Where should Wainscot save its downloads?'), properties: ['openDirectory', 'createDirectory'] }
     const r = win ? await dialog.showOpenDialog(win, opts) : await dialog.showOpenDialog(opts)
     if (!r.canceled && r.filePaths[0]) await d.setup.pickDownloads(r.filePaths[0])
   })
@@ -149,7 +149,7 @@ export function registerIpc(d: IpcDeps): { openPluginFile(path: string): Promise
     d.store.keepMessages(String(id), Number(n))
     return true
   })
-  /** every chat, gone from Hob; the files they made stay where they are (the page asks first) */
+  /** every chat, gone from Wainscot; the files they made stay where they are (the page asks first) */
   ipcMain.handle('chats:removeAll', async () => {
     running.stopAll()
     for (const c of d.store.listChats()) await removeChat(c.id, true)
@@ -345,7 +345,7 @@ export function registerIpc(d: IpcDeps): { openPluginFile(path: string): Promise
     })
     // gpt-oss reads its reasoning level first: read the chat ahead again with the new one
     if (patch.effort !== undefined) void warm()
-    // Hob's own words (step names, dialogs) and the language it's told to answer in
+    // Wainscot's own words (step names, dialogs) and the language it's told to answer in
     if (patch.language !== undefined) { setLanguage(localeOf(loadSettings(d.paths.settings), systemLocale())); void warm() }
     // the whole app, system dialogs included, follows it
     if (patch.theme !== undefined) nativeTheme.themeSource = loadSettings(d.paths.settings).theme ?? 'system'
@@ -414,7 +414,7 @@ export function registerIpc(d: IpcDeps): { openPluginFile(path: string): Promise
       const r = await dialog.showMessageBox(win, {
         type: full ? 'warning' : 'question', buttons: [t('Add'), t('Cancel')], defaultId: 0, cancelId: 1,
         message: t('Add “{name}”?', { name: info.name }),
-        detail: full ? t('It runs its own program with full access to your computer. Only add plugins you trust.') : t('It adds new skills or tools to Hob.'),
+        detail: full ? t('It runs its own program with full access to your computer. Only add plugins you trust.') : t('It adds new skills or tools to Wainscot.'),
       })
       if (r.response !== 0) return null
     }
@@ -425,7 +425,7 @@ export function registerIpc(d: IpcDeps): { openPluginFile(path: string): Promise
     return res
   }
   ipcMain.handle('plugins:add', async () => {
-    const r = await dialog.showOpenDialog({ title: t('Add a plugin'), buttonLabel: t('Add'), properties: ['openFile', 'openDirectory'], filters: [{ name: t('Hob plugin or MCP bundle'), extensions: PLUGIN_FILES }] })
+    const r = await dialog.showOpenDialog({ title: t('Add a plugin'), buttonLabel: t('Add'), properties: ['openFile', 'openDirectory'], filters: [{ name: t('Wainscot plugin or MCP bundle'), extensions: PLUGIN_FILES }] })
     if (r.canceled || !r.filePaths[0]) return null
     return addPlugin(r.filePaths[0], true)
   })

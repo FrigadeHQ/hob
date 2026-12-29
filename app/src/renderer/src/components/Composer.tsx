@@ -61,7 +61,7 @@ export function AttachmentChip({ a, onRemove }: { a: Attachment; onRemove?: () =
   const Icon = image ? ImageIcon : FileText
   return (
     <span data-testid="attachment-chip" className="group relative inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-2 py-1 text-ui">
-      {/* click to look at it: photos and PDFs in Hob, anything else in its own app */}
+      {/* click to look at it: photos and PDFs in Wainscot, anything else in its own app */}
       <button data-testid="attachment-open" title={canPreview(a.path) ? t('Preview') : t('Open')} onClick={() => previewFile(a.path)} className="inline-flex min-w-0 items-center gap-1.5 hover:text-ink">
         <Icon size={14} strokeWidth={1.75} className="shrink-0 text-ink-soft" />
         <span className="max-w-48 truncate underline-offset-2 hover:underline">{a.name}</span>
@@ -168,7 +168,7 @@ export function Composer({ value, onChange, onSend, onStop, onAttach, onPasteFil
       if ((e.key === 'Enter' || e.key === 'Tab') && items[active] && !e.shiftKey) { e.preventDefault(); pick(items[active]); return }
       if (e.key === 'Escape') { e.preventDefault(); setDismissed(value); return }
     }
-    // while Hob works, Enter queues the message (the chat sends it when the reply is done)
+    // while Wainscot works, Enter queues the message (the chat sends it when the reply is done)
     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); if (value.trim()) onSend() }
   }
   return (
@@ -187,7 +187,7 @@ export function Composer({ value, onChange, onSend, onStop, onAttach, onPasteFil
           onKeyDown={onKeyDown}
           // a pasted screenshot or copied file becomes an attachment; pasted text stays text
           onPaste={(e) => { const files = Array.from(e.clipboardData.files); if (files.length && onPasteFiles) { e.preventDefault(); onPasteFiles(files) } }}
-          placeholder={dictation?.hint ?? (running ? t('Hob is working. Type your next message, it sends when Hob is done') : skills.length ? t('Ask Hob anything, type / for skills') : t('Ask Hob anything, or drop files here'))}
+          placeholder={dictation?.hint ?? (running ? t('Wainscot is working. Type your next message, it sends when Wainscot is done') : skills.length ? t('Ask Wainscot anything, type / for skills') : t('Ask Wainscot anything, or drop files here'))}
           rows={1}
           className={`block max-h-60 min-h-[48px] w-full resize-none bg-transparent px-4 pt-3.5 pb-1 text-body outline-none placeholder:text-muted [field-sizing:content] ${dictation?.hint ? 'placeholder:italic' : ''}`}
         />

@@ -1,4 +1,4 @@
-/* The comparison shares Hob's type, mascot, downloads and motion; layout changes stay here. */
+/* The comparison shares Wainscot's type, mascot, downloads and motion; layout changes stay here. */
 .layout-v2 { --accent:#8247ed; --accent-ink:#6c32d1; --accent-soft:#d6bfff; --accent-wash:#f7f1ff; --pixel-gold:#b45bff; }
 .layout-v2 ::selection { background:#e7d8ff; }
 .layout-v2 .site-header { background:#fff; backdrop-filter:none; border-bottom:1px solid transparent; transition:border-color 180ms ease; }
@@ -93,6 +93,10 @@
 
 body.layout-v2{overflow-x:clip}.tiny-pixel{width:17px;height:17px;fill:var(--accent);flex-shrink:0}
 
+@media(max-width:350px) {
+  .layout-v2 .nav.wrap { gap:10px; padding-inline:12px; }
+  .brand-name .pixel-wordmark { height:15px; }
+}
 @media(prefers-reduced-motion:reduce) { .layout-v2 .site-header { transition:none; } }
 
 .hero-downloads { display:flex; justify-content:center; margin-top:25px; }

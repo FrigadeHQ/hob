@@ -1,5 +1,7 @@
 # hob.chat
 
+All paths permanently redirect to the project at https://github.com/FrigadeHQ/hob. The Wainscot marketing page and demo below remain in the source for previews.
+
 Vercel deploys this directory from `main`. Keep the independent install:
 
 ```sh
@@ -15,4 +17,4 @@ The hero is a scripted UI reconstruction, not a video or a live model. Its edita
 
 The demo embeds its CSS, fonts, scripts, and mascot so the sandbox also works on authenticated previews. It respects reduced motion and stops its clock when hidden. The chart values reproduce the recording's bar heights; they are illustrative, not a bundled customer spreadsheet. Timing is condensed for the website.
 
-Download links target GitHub's latest release. They become available when the first installers are published.
+Download links target GitHub's latest release. The Wainscot links require a release with the new installer filenames.

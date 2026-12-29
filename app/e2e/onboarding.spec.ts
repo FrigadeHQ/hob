@@ -34,7 +34,7 @@ test('first run: recommend → download → chat', async () => {
   await page.getByTestId('copy-reply').last().click()
   expect(await app.evaluate(({ clipboard }) => clipboard.readText())).toContain('You said: hello there')
 
-  // typing while Hob works queues the message; it sends when the reply is done
+  // typing while Wainscot works queues the message; it sends when the reply is done
   await page.getByTestId('composer-input').fill('__slow__')
   await page.getByTestId('composer-send').click()
   await expect(page.getByTestId('message-assistant').last()).toContainText('one')

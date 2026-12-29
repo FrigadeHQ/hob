@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="694" viewBox="0 0 1000 694" font-family="Arial, sans-serif" font-size="14" fill="#211e1c">
+  <title>Quarterly sales review in Wainscot</title>
+  <desc>Wainscot charts the two regions in sales-2026.xlsx and explains the dip in July.</desc>
+  <defs>
+    <linearGradient id="north" x2="0" y2="1">
+      <stop stop-color="#cf400d" stop-opacity=".18"/><stop offset="1" stop-color="#cf400d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="south" x2="0" y2="1">
+      <stop stop-color="#2462f9" stop-opacity=".18"/><stop offset="1" stop-color="#2462f9" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#302720" flood-opacity=".12"/>
+    </filter>
+    <path id="folder" d="M0 9V1Q0 0 1 0H4L6 2H11Q12 2 12 3V4H3L1 10H11L13 4" fill="none" stroke="#625c57" stroke-linejoin="round"/>
+  </defs>
+  <rect x="14" y="10" width="972" height="668" rx="19" fill="#fbfaf9" filter="url(#shadow)"/>
+  <path d="M33 10H222V678H33Q14 678 14 659V29Q14 10 33 10" fill="#f5f3f1"/>
+  <path d="M222 10V678M14 635H222" stroke="#e9e5e2"/>
+  <rect x="14" y="10" width="972" height="668" rx="19" fill="none" stroke="#e4dfdb"/>
+  <circle cx="33" cy="30" r="5" fill="#ff605c"/><circle cx="49" cy="30" r="5" fill="#ffbd44"/><circle cx="65" cy="30" r="5" fill="#28c840"/>
+  <g stroke="#625c57" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="84" y="24" width="13" height="11" rx="2"/><path d="M89 24V35"/>
+    <circle cx="118" cy="29" r="5"/><path d="M122 33L125 36M146 25l-5 5 5 5M141 30h10M170 25l5 5-5 5M165 30h10"/>
+    <path d="M33 53H27V65H39V60M32 60L39 53L41 55L34 62H32Z"/>
+  </g>
+  <text x="47" y="64">New chat</text>
+  <g font-size="12" fill="#716b65">
+    <text x="26" y="99">Projects</text><text x="26" y="244">Today</text>
+  </g>
+  <use href="#folder" x="26" y="113"/><use href="#folder" x="26" y="167"/>
+  <rect x="20" y="183" width="196" height="26" rx="7" fill="#e9e5e2"/>
+  <g font-size="13" fill="#59534e">
+    <text x="46" y="123">Japan trip</text><text x="46" y="150">Rename photos by date</text>
+    <text x="46" y="177">Q3 Sales</text><text x="46" y="200" fill="#211e1c">Quarterly sales review</text>
+    <text x="46" y="223">Clean up the customer list</text>
+    <text x="26" y="269">Summarize the board deck</text>
+    <text x="26" y="296">Fill in the visa form</text>
+    <text x="26" y="323">Dinner ideas for six</text>
+    <text x="51" y="661">Ready</text>
+  </g>
+  <circle cx="35" cy="657" r="10" fill="#a697d7"/><path d="M30 657h2m1 1h4m1-1h2" stroke="#29233e" stroke-width="1.5"/>
+  <rect x="735" y="35" width="160" height="26" rx="6" fill="white" stroke="#e9e5e2"/>
+  <text x="747" y="53">sales-2026.xlsx<tspan dx="7" fill="#807972">48 KB</tspan></text>
+  <rect x="434" y="68" width="461" height="35" rx="16" fill="#eae6e3"/>
+  <text x="449" y="90">Chart revenue by month for each region and tell me what stands out.</text>
+  <text x="302" y="132" font-size="12" fill="#807972">Worked for 14s  ›</text>
+  <text x="302" y="157">Here's revenue by month for each region.</text>
+  <rect x="302" y="171" width="593" height="263" rx="10" fill="white" stroke="#e9e5e2"/>
+  <text x="318" y="197" font-weight="bold">Revenue by region, 2026</text>
+  <text x="878" y="197" text-anchor="end" font-size="12" fill="#59534e">↓ Download PNG</text>
+  <circle cx="322" cy="217" r="3.5" fill="#cc400d"/><circle cx="383" cy="217" r="3.5" fill="#2462f9"/>
+  <text x="331" y="221" font-size="12">North</text><text x="392" y="221" font-size="12">South</text>
+  <g transform="translate(0 -24)" font-size="11">
+    <g text-anchor="end" fill="#807972">
+      <text x="359" y="265">$180K</text><text x="359" y="304">$135K</text>
+      <text x="359" y="343">$90K</text><text x="359" y="382">$45K</text><text x="359" y="421">$0</text>
+    </g>
+    <path d="M368 261H875M368 300H875M368 339H875M368 378H875M368 417H875M644 261V417" fill="none" stroke="#eae6e3"/>
+    <path d="M368 312L644 290L875 273V417H368Z" fill="url(#north)"/>
+    <path d="M368 329C419 325 459 319 506 319S598 344 644 344S794 312 875 299V417H368Z" fill="url(#south)"/>
+    <g stroke-width="2" fill="none">
+      <path d="M368 312L644 290L875 273" stroke="#cc400d"/>
+      <path d="M368 329C419 325 459 319 506 319S598 344 644 344S794 312 875 299" stroke="#2462f9"/>
+      <circle cx="644" cy="290" r="4" fill="#cc400d" stroke="white"/><circle cx="644" cy="344" r="4" fill="#2462f9" stroke="white"/>
+    </g>
+    <rect x="654" y="346" width="120" height="63" fill="white" rx="7" filter="url(#shadow)"/>
+    <text x="665" y="363" font-weight="bold">Jul</text>
+    <circle cx="668" cy="378" r="3" fill="#cc400d"/><circle cx="668" cy="395" r="3" fill="#2462f9"/>
+    <text x="677" y="382">North</text><text x="677" y="399">South</text>
+    <text x="764" y="382" text-anchor="end">$146,000</text><text x="764" y="399" text-anchor="end">$84,000</text>
+    <g fill="#807972" text-anchor="middle">
+      <text x="368" y="440">Jan</text><text x="414" y="440">Feb</text><text x="460" y="440">Mar</text><text x="506" y="440">Apr</text><text x="552" y="440">May</text><text x="598" y="440">Jun</text><text x="644" y="440">Jul</text><text x="690" y="440">Aug</text><text x="736" y="440">Sep</text><text x="782" y="440">Oct</text><text x="828" y="440">Nov</text><text x="874" y="440">Dec</text>
+    </g>
+  </g>
+  <text x="302" y="460" font-weight="bold">What stands out</text>
+  <text x="310" y="484">•  North grew every single month and finished the year 38% up.</text>
+  <text x="310" y="506">•  South dipped over the summer (July was its low), then recovered strongly in Q4.</text>
+  <text x="310" y="528">•  December was the best month for both regions.</text>
+  <text x="302" y="555">Want me to break South's summer dip down by product?</text>
+  <use href="#folder" x="309" y="572"/><text x="328" y="582" font-size="12" fill="#59534e">Q3 Sales</text>
+  <rect x="302" y="591" width="593" height="60" rx="14" fill="white" stroke="#d8d2ce" filter="url(#shadow)"/>
+  <text x="318" y="613" fill="#807972">Ask Wainscot anything, or drop files here</text>
+  <text x="318" y="641" font-size="18" fill="#59534e">+</text>
+  <path d="M844 629v4a3 3 0 0 0 6 0v-4a3 3 0 1 0-6 0M841 633a6 6 0 0 0 12 0M847 639v3M880 628v7h-10l4-4m-4 4 4 4" stroke="#625c57" stroke-width="1.4" fill="none"/>
+  <text x="598" y="668" text-anchor="middle" font-size="11" fill="#716b65">Wainscot can make mistakes.</text>
+</svg>

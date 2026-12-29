@@ -29,7 +29,7 @@ func emit<T: Encodable>(_ v: T) {
 func r1(_ v: CGFloat) -> Double { (Double(v) * 10).rounded() / 10 }
 
 func open(_ path: String) -> PDFDocument {
-  guard let doc = PDFDocument(url: URL(fileURLWithPath: path)) else { fail("That file isn't a PDF Hob can open.") }
+  guard let doc = PDFDocument(url: URL(fileURLWithPath: path)) else { fail("That file isn't a PDF Wainscot can open.") }
   if doc.isLocked { fail("This PDF is password-protected.") }
   return doc
 }

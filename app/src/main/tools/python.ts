@@ -97,12 +97,12 @@ export function pythonHint(output: string, code = ''): string {
   if (netError) {
     hints.push('Code has no internet unless you run it with internet: true (Web access must be on). Run it again with internet: true.')
   } else if (/PermissionError|Operation not permitted/.test(output)) {
-    hints.push("Hob blocked this: code can only read the chat folder and folders the user gave access to, and can only save in the chat folder. To rename, move or delete the user's files, use move_files, move_file or delete_file. If it's a folder Hob can't see yet, call list_files with its full path and Hob will ask the user.")
+    hints.push("Wainscot blocked this: code can only read the chat folder and folders the user gave access to, and can only save in the chat folder. To rename, move or delete the user's files, use move_files, move_file or delete_file. If it's a folder Wainscot can't see yet, call list_files with its full path and Wainscot will ask the user.")
   }
   if (/(FileNotFoundError|No such file or directory)[^\n]*['"]~/.test(output)) hints.push("Python doesn't understand ~ in paths. Use the full path instead.")
   const missing = /ModuleNotFoundError: No module named '([\w.]+)'/.exec(output)
   if (missing) hints.push(`To use ${missing[1].split('.')[0]}, install it first with install_packages (its name on PyPI, which can differ from the import name, e.g. beautifulsoup4 for bs4), then run the code again.`)
-  return hints.length ? `\n\nHob: ${hints.join(' ')}` : ''
+  return hints.length ? `\n\nWainscot: ${hints.join(' ')}` : ''
 }
 
 /** runs a skill's script as if started from the command line, with its folder importable */

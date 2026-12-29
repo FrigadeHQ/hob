@@ -55,7 +55,7 @@ export function Hero({ frame = frameAt(0), paused = false }: { frame?: DemoFrame
               <div className="mb-[23px] flex justify-center"><Mascot size={48} alive={!paused} playful /></div>
               <h1 className="text-[clamp(24px,4vw,32px)] font-semibold leading-[1.2] tracking-[-.95px]">What are we working on?</h1>
               <p className="mt-2 text-[14px] leading-[22px] text-ink-soft">Private, on your computer. Drop in files, or{' '}
-                <button className="underline underline-offset-2 hover:text-ink">give Hob a folder to work in</button>.</p>
+                <button className="underline underline-offset-2 hover:text-ink">give Wainscot a folder to work in</button>.</p>
               <div className="mt-6 text-left">{composer}</div>
               <div className="mt-5 px-1 text-left">
                 {pickStarters([], 40, { connect: true }).map(s => <button key={s.title} data-testid="suggestion"
@@ -88,7 +88,7 @@ export function Hero({ frame = frameAt(0), paused = false }: { frame?: DemoFrame
         </div>
         {frame.sent && <div className="relative mx-auto w-full max-w-[768px] px-6 pb-5 sm:px-8">
           <div className="pointer-events-none absolute inset-x-0 -top-10 h-10 bg-gradient-to-b from-transparent to-paper" />
-          {composer}<p className="mt-2 text-center text-meta text-muted">Hob can make mistakes.</p>
+          {composer}<p className="mt-2 text-center text-meta text-muted">Wainscot can make mistakes.</p>
         </div>}
         {frame.dropping && <div data-testid="drop-overlay" className="demo-drop pointer-events-none absolute inset-3 z-20 flex items-center justify-center rounded-composer border-2 border-dashed border-line-strong bg-paper/85 text-body font-medium">
           Drop files to add them

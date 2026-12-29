@@ -8,10 +8,10 @@ type Notice = { title: string; body: string }
 const notices = (app: ElectronApplication) => app.evaluate(() => ((globalThis as { hobNotices?: Notice[] }).hobNotices ?? []).map(({ title, body }) => ({ title, body })))
 // the person switched to another app
 const away = (app: ElectronApplication) => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].hide())
-// back in Hob: on Linux and Windows a hidden window pauses animation frames, and clicks wait for them
+// back in Wainscot: on Linux and Windows a hidden window pauses animation frames, and clicks wait for them
 const back = (app: ElectronApplication) => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].show())
 
-test('a reply that finishes while Hob is in the background sends a notification, and clicking it opens that chat', async () => {
+test('a reply that finishes while Wainscot is in the background sends a notification, and clicking it opens that chat', async () => {
   const home = mkdtempSync(join(tmpdir(), 'hob-home-'))
   mkdirSync(join(home, 'Pictures', 'Japan trip'), { recursive: true })
   const app = await electron.launch({ args: [main], env: { ...process.env, HOME: home, USERPROFILE: home, HOB_FAKE: '1', HOB_USER_DATA: mkdtempSync(join(tmpdir(), 'hob-e2e-')) } })
@@ -24,7 +24,7 @@ test('a reply that finishes while Hob is in the background sends a notification,
     await page.getByTestId('composer-input').fill('__slow__ what should I cook tonight')
     await page.getByTestId('composer-send').click()
     await away(app)
-    await expect.poll(() => notices(app), { timeout: 20_000 }).toEqual([{ title: expect.any(String), body: 'Hob finished replying.' }])
+    await expect.poll(() => notices(app), { timeout: 20_000 }).toEqual([{ title: expect.any(String), body: 'Wainscot finished replying.' }])
 
     // somewhere else in the app, away again, then the notification
     await back(app)
@@ -40,6 +40,6 @@ test('a reply that finishes while Hob is in the background sends a notification,
     await page.getByTestId('composer-input').fill('__tools__ [["list_files",{"path":"~/Pictures/Japan trip"}]]')
     await away(app)
     await page.getByTestId('composer-input').press('Enter')
-    await expect.poll(async () => (await notices(app)).at(-1)?.body, { timeout: 20_000 }).toBe('Hob needs your OK to keep going.')
+    await expect.poll(async () => (await notices(app)).at(-1)?.body, { timeout: 20_000 }).toBe('Wainscot needs your OK to keep going.')
   } finally { await app.close() }
 })
