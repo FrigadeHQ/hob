@@ -1,4 +1,5 @@
 // From the repository root on macOS: swift site/github-preview.swift
+// Website: swift site/github-preview.swift --site > site/content/wainscot.png.base64
 import CoreText
 import Foundation
 import ImageIO
@@ -7,6 +8,7 @@ enum PreviewError: Error {
     case invalidArtwork, invalidWordmark, missingFont, drawingFailed, invalidPNG
 }
 
+let sitePreview = CommandLine.arguments.dropFirst().first == "--site"
 let assets = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
     .appendingPathComponent("public/marketing/assets")
 let source = assets.appendingPathComponent("og-image.png")
@@ -14,18 +16,21 @@ guard let image = CGImageSourceCreateWithURL(source as CFURL, nil),
       let original = CGImageSourceCreateImageAtIndex(image, 0, nil),
       original.width == 1200, original.height == 630 else { throw PreviewError.invalidArtwork }
 guard let space = CGColorSpace(name: CGColorSpace.sRGB),
-      let canvas = CGContext(data: nil, width: 1280, height: 640, bitsPerComponent: 8,
+      let canvas = CGContext(data: nil, width: sitePreview ? original.width : 1280,
+        height: sitePreview ? original.height : 640, bitsPerComponent: 8,
         bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)
 else { throw PreviewError.drawingFailed }
 
 // Keep the site's overlay coordinates relative to the top left of the artwork.
-// Crop 15 pixels off the top and bottom for GitHub's 2:1 aspect ratio.
 func rect(_ x: CGFloat, _ y: CGFloat, _ width: CGFloat, _ height: CGFloat) -> CGRect {
     CGRect(x: x, y: 630 - y - height, width: width, height: height)
 }
 canvas.interpolationQuality = .high
-canvas.scaleBy(x: 1280 / 1200, y: 1280 / 1200)
-canvas.translateBy(x: 0, y: -15)
+if !sitePreview {
+    // Crop 15 pixels off the top and bottom for GitHub's 2:1 aspect ratio.
+    canvas.scaleBy(x: 1280 / 1200, y: 1280 / 1200)
+    canvas.translateBy(x: 0, y: -15)
+}
 canvas.draw(original, in: rect(0, 0, 1200, 630))
 canvas.setFillColor(CGColor(gray: 1, alpha: 1))
 canvas.fill(rect(124, 65, 222, 44))
@@ -76,6 +81,11 @@ guard let result = canvas.makeImage(),
 else { throw PreviewError.drawingFailed }
 CGImageDestinationAddImage(destination, result, nil)
 guard CGImageDestinationFinalize(destination), png.length < 1_000_000 else { throw PreviewError.invalidPNG }
+if sitePreview {
+    print(png.base64EncodedString(options: [.lineLength76Characters, .endLineWithLineFeed]))
+    exit(0)
+}
+
 // The default export goes straight to Downloads. The offline page carries the
 // same image through text-only reviews without requiring Swift to save it.
 var arguments = CommandLine.arguments.dropFirst()
