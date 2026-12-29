@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import type { Catalog } from '@hob/picker'
 import bundled from '../../catalog/catalog.json'
 import { computerName, SetupController, type SetupDeps } from '../src/main/setup'
@@ -9,6 +9,9 @@ import { FakeEngine, fakeDownloadDeps } from '../src/main/fake'
 import { fileNameFor } from '../src/main/downloader'
 import { saveSettings } from '../src/main/settings'
 import type { SetupState } from '../src/shared/types'
+
+// SetupController and FakeEngine share InsufficientMemoryError from engine.ts, but never start Electron.
+vi.mock('electron', () => ({ utilityProcess: {} }))
 
 const catalog = bundled as Catalog
 const m1max = { os: 'darwin' as const, arch: 'arm64', cpuModel: 'Apple M1 Max', totalRamGB: 32, freeDiskGB: 500, gpu: { kind: 'unified' as const, name: 'Apple M1 Max', vramGB: 24 } }
@@ -33,7 +36,6 @@ describe('SetupController', () => {
   it('keeps the small starter model loaded next to the big one for side jobs, only with memory to spare', async () => {
     const big = setup({ getHardware: async () => ({ ...m1max, totalRamGB: 64, gpu: { kind: 'unified' as const, name: 'Apple M1 Max', vramGB: 48 } }) })
     await big.c.start(); await big.c.confirm()
-    const { vi } = await import('vitest')
     await vi.waitFor(() => expect(big.engine.side).toMatch(/E4B/i))
     // 32 GB: a second model next to the big one slowed the first reply (~1 s → ~5 s on gpt-oss-20b, M1 Max)
     const mid = setup()
