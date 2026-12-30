@@ -87,4 +87,45 @@ describe('engineSchema review fixes', () => {
     expect(dropSkipped({ items: [{ a: 'x', b: null }], assignee: null, pick: { x: '1', y: null }, ref: { r: null } }, schema))
       .toEqual({ items: [{ a: 'x' }], assignee: null, pick: { x: '1' }, ref: {} })
   })
+  it('drops skipped nulls inside optional lists (as Pydantic sends them) and the values of a map', () => {
+    const item = { type: 'object', properties: { a: { type: 'string' }, b: { type: 'string' } }, required: ['a'] }
+    const schema = {
+      type: 'object',
+      properties: {
+        list: { anyOf: [{ type: 'array', items: item }, { type: 'null' }] },
+        one: { oneOf: [{ type: 'null' }, { type: 'array', items: { $ref: '#/$defs/I' } }] },
+        all: { allOf: [{ $ref: '#/$defs/L' }] },
+        map: { type: 'object', additionalProperties: item },
+      },
+      $defs: { I: item, L: { anyOf: [{ type: 'array', items: item }, { type: 'null' }] } },
+    }
+    expect(dropSkipped({ list: [{ a: 'x', b: null }], one: [{ a: 'y', b: null }], all: [{ a: 'z', b: null }], map: { k: { a: 'w', b: null } } }, schema))
+      .toEqual({ list: [{ a: 'x' }], one: [{ a: 'y' }], all: [{ a: 'z' }], map: { k: { a: 'w' } } })
+  })
+  it('keeps a null in a map that accepts it, so a field can be cleared', () => {
+    const schema = {
+      type: 'object', required: ['fields', 'free', 'loose', 'typed', 'strict', 'mixed'],
+      properties: {
+        fields: { type: 'object', additionalProperties: true },
+        free: { type: 'object' },
+        loose: { type: 'object', additionalProperties: { type: ['string', 'null'] } },
+        typed: { type: 'object', additionalProperties: { type: 'string' } },
+        strict: { type: 'object', properties: { a: { type: 'string' } } },
+        mixed: { type: 'object', properties: { a: { type: 'string' }, n: { type: ['string', 'null'] } }, additionalProperties: true },
+      },
+    }
+    expect(dropSkipped({ fields: { Due: null }, free: { x: null }, loose: { y: null }, typed: { z: null }, strict: { a: null, b: null }, mixed: { a: null, n: null, Due: null } }, schema))
+      .toEqual({ fields: { Due: null }, free: { x: null }, loose: { y: null }, typed: {}, strict: {}, mixed: { n: null, Due: null } })
+  })
+  it('picks the choice that fits the value: an array or an object, and the array whose items fit', () => {
+    const schema = {
+      type: 'object',
+      properties: {
+        either: { anyOf: [{ type: 'object', properties: { a: { type: 'string' } } }, { type: 'array', items: { type: 'object', properties: { b: { type: 'string' } } } }] },
+        arrays: { anyOf: [{ type: 'array', items: { type: 'string' } }, { type: 'array', items: { type: 'object', properties: { c: { type: 'string' }, d: { type: 'string' } } } }] },
+      },
+    }
+    expect(dropSkipped({ either: [{ b: 'x', z: null }], arrays: [{ c: 'y', d: null }] }, schema)).toEqual({ either: [{ b: 'x' }], arrays: [{ c: 'y' }] })
+    expect(dropSkipped({ either: { a: null } }, schema)).toEqual({ either: {} })
+  })
 })
