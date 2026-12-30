@@ -1,10 +1,12 @@
-<h1 align="center">Hob is now Wainscot</h1>
-
-<p align="center">It’s the same free, open source app. Your chats, settings and downloaded models stay on your computer.</p>
+<p align="center">
+  <img src="docs/assets/wainscot-announcement.svg" width="100%" height="36" alt="Hob is now Wainscot">
+</p>
 
 <p align="center">
   <img src="docs/assets/wainscot-logo.svg" width="96" height="96" alt="Wainscot">
 </p>
+
+<h1 align="center">Wainscot</h1>
 
 <p align="center">
   An easier way to use AI on your own computer.<br>
