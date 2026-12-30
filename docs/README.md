@@ -2,7 +2,7 @@
 
 The full AI coworker experience. None of the cloud. Tell Wainscot what you need done: it works on your files, figures out the steps, and hands back finished work, all on your own computer using open-weight models.
 
-[Download](https://github.com/FrigadeHQ/hob/releases/latest) · [Plugin guide](plugins/README.md) · [Contributing](../CONTRIBUTING.md) · [MIT license](../LICENSE)
+[Download](https://github.com/FrigadeHQ/wainscot/releases/latest) · [Plugin guide](plugins/README.md) · [Contributing](../CONTRIBUTING.md) · [MIT license](../LICENSE)
 
 ## Why Wainscot
 

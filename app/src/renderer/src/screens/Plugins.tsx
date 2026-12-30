@@ -36,7 +36,7 @@ function CalendarMailStatus({ onTryPrompt }: { onTryPrompt(prompt: string): void
   )
 }
 
-const GUIDE = 'https://github.com/FrigadeHQ/hob/blob/main/docs/plugins/README.md'
+const GUIDE = 'https://github.com/FrigadeHQ/wainscot/blob/main/docs/plugins/README.md'
 
 function SkillDialog({ initial, onClose, onSaved }: { initial?: NewSkill; onClose(): void; onSaved(name: string): void }) {
   const [s, setS] = useState<NewSkill>(initial ?? { name: '', description: '', instructions: '' })

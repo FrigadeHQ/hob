@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  Download for <a href="https://github.com/FrigadeHQ/hob/releases/latest/download/Wainscot-mac-arm64.dmg">Mac</a> · <a href="https://github.com/FrigadeHQ/hob/releases/latest/download/Wainscot-windows-x64.exe">Windows</a> · <a href="https://github.com/FrigadeHQ/hob/releases/latest/download/Wainscot-linux-x86_64.AppImage">Linux</a><br>
+  Download for <a href="https://github.com/FrigadeHQ/wainscot/releases/latest/download/Wainscot-mac-arm64.dmg">Mac</a> · <a href="https://github.com/FrigadeHQ/wainscot/releases/latest/download/Wainscot-windows-x64.exe">Windows</a> · <a href="https://github.com/FrigadeHQ/wainscot/releases/latest/download/Wainscot-linux-x86_64.AppImage">Linux</a><br>
 </p>
 
 <br>

@@ -130,7 +130,7 @@ export function systemPrompt(o: {
 /** what Wainscot is and where things are, so questions about the app get real answers */
 const ABOUT_WAINSCOT = [
   'About Wainscot (answer questions about the app from this; never say you don\'t know how Wainscot works):',
-  '- Made by the team behind Frigade (frigade.com). Free and open source (MIT): hob.chat, github.com/FrigadeHQ/hob.',
+  '- Made by the team behind Frigade (frigade.com). Free and open source (MIT): github.com/FrigadeHQ/wainscot.',
   '- Runs on this computer: the model, the files and the chats stay here. The model is picked in Settings → Model.',
   '- Projects (sidebar → Projects → +): a name, folders Wainscot may use and instructions for every chat in it.',
   '- Skills: reusable how-tos, run with /name. Settings → Skills → New skill, or after a task say "save this as a skill" (code included).',

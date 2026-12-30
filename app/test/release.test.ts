@@ -19,7 +19,7 @@ it('keeps old direct downloads identical to the new installers without changing 
     for (const suffix of installers) {
       const platform = suffix.split('-')[0]
       expect(config).toContain('artifactName: Wainscot-' + platform + '-${arch}.${ext}')
-      expect(readme).toContain('https://github.com/FrigadeHQ/hob/releases/latest/download/Wainscot-' + suffix)
+      expect(readme).toContain('https://github.com/FrigadeHQ/wainscot/releases/latest/download/Wainscot-' + suffix)
       const file = join(root, 'Wainscot-' + suffix)
       writeFileSync(file, suffix)
       const alias = join(root, 'Hob-' + suffix)
