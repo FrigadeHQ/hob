@@ -1,4 +1,4 @@
-# The real tools, nothing faked: Hob's Python (sandboxed), web search (SearXNG) and the image model (llama-server)
+# The real tools, nothing faked: Wainscot's Python (sandboxed), web search (SearXNG) and the image model (llama-server)
 # on Mac, Windows and Linux: on their own, then called from inside the app. Downloads a few GB per system, so it
 # has its own workflow next to ci.yml.
 name: Smoke

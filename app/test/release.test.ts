@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
@@ -28,21 +28,13 @@ it('keeps old direct downloads identical to the new installers without changing 
       expect(readFileSync(alias)).toEqual(readFileSync(file))
     }
 
-    const helper = join(app, 'build/legacy-downloads.cjs')
+    // Stapling replaces the Mac disk image after the hook ran, so the release copies it again.
+    const workflow = readFileSync(join(app, '../.github/workflows/release.yml'), 'utf8')
+    expect(workflow).toContain('xcrun stapler staple app/dist/Wainscot-mac-arm64.dmg')
+    expect(workflow).toContain('node app/build/legacy-downloads.cjs app/dist/Wainscot-mac-arm64.dmg')
     const wainscot = join(root, 'Wainscot-mac-arm64.dmg')
-    const hob = join(root, 'Hob-mac-arm64.dmg')
-    // The workflow staples Hob after the hook runs. Simulate replacing the file entirely.
-    const replacement = join(root, 'stapled.dmg')
-    writeFileSync(replacement, 'stapled by CI')
-    renameSync(replacement, hob)
-    expect(() => execFileSync(process.execPath, [helper, wainscot, hob], { stdio: 'pipe' })).toThrow()
-    execFileSync(process.execPath, [helper, hob])
-    expect(readFileSync(hob, 'utf8')).toBe('stapled by CI')
-    expect(readFileSync(wainscot)).toEqual(readFileSync(hob))
-
-    // The local Mac release script staples Wainscot instead.
-    writeFileSync(wainscot, 'stapled locally')
-    execFileSync(process.execPath, [helper, wainscot])
-    expect(readFileSync(hob, 'utf8')).toBe('stapled locally')
+    writeFileSync(wainscot, 'stapled')
+    execFileSync(process.execPath, [join(app, 'build/legacy-downloads.cjs'), wainscot])
+    expect(readFileSync(join(root, 'Hob-mac-arm64.dmg'), 'utf8')).toBe('stapled')
   } finally { rmSync(root, { recursive: true, force: true }) }
 })

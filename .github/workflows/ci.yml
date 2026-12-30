@@ -22,7 +22,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      # the sandbox tests run real Python (its own install, apart from the system's, like Hob's runtime)
+      # the sandbox tests run real Python (its own install, apart from the system's, like Wainscot's runtime)
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

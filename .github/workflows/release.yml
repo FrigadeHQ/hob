@@ -1,4 +1,4 @@
-# A release: `sh scripts/release.sh 0.2.0` sets the version, tags v0.2.0 and pushes; this builds Hob for Mac,
+# A release: `sh scripts/release.sh 0.2.0` sets the version, tags v0.2.0 and pushes; this builds Wainscot for Mac,
 # Windows and Linux and publishes one GitHub release with all three, once every build has worked.
 # The download links (README, hob.chat) point at releases/latest/download/<file>, and installed copies
 # update themselves from the same release (latest*.yml).
@@ -76,9 +76,12 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           [ -n "$APPLE_ID" ] || exit 0
-          xcrun notarytool submit app/dist/Hob-mac-arm64.dmg --apple-id "$APPLE_ID" --password "$APPLE_APP_SPECIFIC_PASSWORD" --team-id "$APPLE_TEAM_ID" --wait
-          xcrun stapler staple app/dist/Hob-mac-arm64.dmg
-          spctl -a -t open --context context:primary-signature -v app/dist/Hob-mac-arm64.dmg
+          xcrun notarytool submit app/dist/Wainscot-mac-arm64.dmg --apple-id "$APPLE_ID" --password "$APPLE_APP_SPECIFIC_PASSWORD" --team-id "$APPLE_TEAM_ID" --wait
+          xcrun stapler staple app/dist/Wainscot-mac-arm64.dmg
+          spctl -a -t open --context context:primary-signature -v app/dist/Wainscot-mac-arm64.dmg
+          # old Hob-mac-arm64.dmg links get the same stapled file
+          node app/build/legacy-downloads.cjs app/dist/Wainscot-mac-arm64.dmg
+          cmp app/dist/Wainscot-mac-arm64.dmg app/dist/Hob-mac-arm64.dmg
       - uses: actions/upload-artifact@v4
         with:
           name: hob-${{ runner.os }}
@@ -106,4 +109,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           ls -la files
-          gh release create "${{ github.ref_name }}" files/* --repo "${{ github.repository }}" --title "Hob ${GITHUB_REF_NAME#v}" --generate-notes --latest
+          gh release create "${{ github.ref_name }}" files/* --repo "${{ github.repository }}" --title "Wainscot ${GITHUB_REF_NAME#v}" --generate-notes --latest
